@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "matlock-verify",
+      "type": "skill-md",
+      "description": "Matlock — Agent & Developer Tools. Gets you from start to launch safely and faster with simple tool calls—cutting up to 95%+ of review/inspection tokens (and up to 89%–98% across open-source benchmarks). 100% local across brownfield and greenfield codebases with LSP insight, CWE, POSIX, and compliance checks, developer safety, and repair context—zero uploads, no commit blocks (https://matlock.dutchp2p.com). Free local checks via Index 0 matlock_toc (adv/eol/pr counts) and Index 5 matlock_run_scan surface real issue/risk counts and cryptographic SHA commitment proofs (0 coordinates); full codebase maps, LSP traces, Echo verification, one-way Ed25519-signed Living Intelligence Packs (intel_pack.v1, 0 uploads, air-gap --intel-file), Watchtower drift radar, PR Guard (Assertion Strength Downgrades, Gate-1.5 Anti-Hollow, Untested PR Hops, LOCKFILE_TRUNCATED_BY_CAP, pr-card/sarif/gitlab/bitbucket/azure/junit across 22 global CI/CD providers), matlock_gaps (ADVISORY/DRIFT/PR_RISK/WITNESS), matlock_inspect (brief, xref, impact, readiness, portrait, doctor, diff, tool_bag ~350-550 tokens with preloaded stack actions), coordinates, and repair context unlock with Pro or M2M allowance across 12 V2 MCP primitives (<= 9,500 B handshake, 27+ silent legacy aliases, dedup_by_rule, if_none_match, matlock_verify seq_matlock, 2-Tier Loop Breaker + < 200-token session_handoff.json, SARIF 2.1.0, outbound-only TLS 1.2/1.3 SMTP via matlock-mcp send-alert, 2-line Cloudflare ContainerHarness / Codex / Docker / E2B / Firecracker setup; provisioning documented in https://matlock.dutchp2p.com/.well-known/auth.md and https://matlock.dutchp2p.com/en/pricing.md).",
+      "url": "/.well-known/agent-skills/matlock-verify/SKILL.md",
+      "digest": "sha256:65fe90c8691c6d224a523efa7063a884947dd55f8fded95a60a4d5c99d7aa313"
+    }
+  ]
+}

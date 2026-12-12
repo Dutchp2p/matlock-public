@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a reproducible defect in Matlock (Windows MSIX, Linux AppImage/.deb, GoogleBook, Headless matlock-mcp, or Browser WASM Instant Audit).
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a defect in Matlock. Bug reports, questions, and pull requests are welcome in any of our 9 supported languages (English, Español, Português, Français, Deutsch, 简体中文, العربية, 日本語, 한국어).
+        **Redaction Guardrail:** NEVER paste `MATLOCK-V2.*` license keys, 24-character Pro Order Tokens, `MLK-*` Gas-Tank LIDs, `MLK-AUTH-*` developer relay codes, wallet private keys, personal email addresses, or proprietary source code in public issues.
+        *Tip:* AI coding agents can also report scrubbed defects directly via `matlock_help(action: "report_issue", category: "application_bug" | "mcp_tool_error")` at `0` credits.
+        *Links:* [Docs](https://matlock.dutchp2p.com/en/docs) · [Get Started](https://matlock.dutchp2p.com/en/get-started) · [Private Support](https://matlock.dutchp2p.com/en/contact/)
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface / Distribution
+      options:
+        - Windows 10/11 Desktop App (Microsoft Store MSIX)
+        - Linux x64 Desktop App (AppImage / .deb)
+        - GoogleBook Desktop App (.deb / AppImage)
+        - Headless matlock-mcp (macOS arm64 / Windows x64 / Linux x64 / Docker / CI)
+        - Desktop MCP stdio Bridge (matlock mcp --stdio)
+        - Browser WASM Instant Audit (matlock.dutchp2p.com)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Matlock Version & OS Build
+      description: Paste output from Settings -> License & Updates -> Copy diagnostic info, or run `matlock-mcp --version`.
+      placeholder: "e.g., Matlock 1.0.0 (build 1) on Windows 11 23H2 / Ubuntu 24.04 LTS / GoogleBook / macOS 15 arm64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal deterministic steps to trigger the issue.
+      placeholder: |
+        1. Open project folder...
+        2. Run scan or action...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What should happen vs. what actually happened.
+    validations:
+      required: true

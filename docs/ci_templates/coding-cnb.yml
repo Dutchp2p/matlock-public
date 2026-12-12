@@ -1,0 +1,29 @@
+# Matlock — Tencent Coding.net / CNB `.cnb.yml` Starter Template (`--lang=zh`)
+# Docs & Quickstart: https://matlock.dutchp2p.com/en/get-started#cli-quickstart · https://matlock.dutchp2p.com/en/docs
+# Zero customer source uploads. See https://matlock.dutchp2p.com/agents.md for headless automation.
+# Copy into `.cnb.yml` (or `.coding/ci.yml`).
+
+main:
+  pull_request:
+    - docker:
+        image: debian:12.15-slim
+      stages:
+        - name: Matlock Local PR Guard & Safeguard Check
+          script:
+            - set -euo pipefail
+            - apt-get update -qq && apt-get install -y --no-install-recommends ca-certificates curl git >/dev/null
+            - ORIGIN="${MATLOCK_ORIGIN:-https://matlock.dutchp2p.com}"
+            - TMP_DIR="$(mktemp -d)"
+            - trap 'rm -rf "$TMP_DIR"' EXIT
+            - curl -sSfL --max-time 60 "${ORIGIN}/download/matlock-mcp-linux-x64" -o "${TMP_DIR}/matlock-mcp-linux-x64"
+            - curl -sSfL --max-time 30 "${ORIGIN}/download/SHA256SUMS" -o "${TMP_DIR}/SHA256SUMS"
+            - (cd "${TMP_DIR}" && grep -E "^[0-9a-fA-F]{64} [ *]matlock-mcp-linux-x64$" SHA256SUMS | tr -d '\r' | sha256sum -c -)
+            - chmod 0755 "${TMP_DIR}/matlock-mcp-linux-x64"
+            - BIN="${TMP_DIR}/matlock-mcp-linux-x64"
+            - if [ "${MATLOCK_OFFLINE:-0}" != "1" ]; then "${BIN}" update --intel --json || true; fi
+            - BASE_REF="${CNB_PULL_REQUEST_TARGET_BRANCH:+origin/${CNB_PULL_REQUEST_TARGET_BRANCH}}"
+            - BASE_REF="${BASE_REF:-HEAD~1}"
+            - "${BIN}" diff . --base="${BASE_REF}" --format=junit --output=matlock-junit.xml --json || true
+            - "${BIN}" diff . --base="${BASE_REF}" --format=pr-card --lang=zh --output=matlock-pr-card.md --json || true
+            - "${BIN}" scan . --format=sarif --output=matlock.sarif --json
+            - "${BIN}" check . --json

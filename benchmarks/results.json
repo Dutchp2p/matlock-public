@@ -1,0 +1,823 @@
+{
+  "schemaVersion": "1.0.0",
+  "engine": "matlock_audit.wasm (local in-memory, 0 bytes uploaded)",
+  "nodeVersion": "v24.18.0",
+  "platform": "win32-x64",
+  "results": [
+    {
+      "corpus": "broken-ai-built-app",
+      "filesScanned": 6,
+      "totalLoc": 295,
+      "medianLatencyMs": 56.59,
+      "resolutionProgress": 41.1,
+      "totalIssues": 11,
+      "violationsCount": 5,
+      "exposedSecrets": 2,
+      "layers": 3,
+      "sccCycles": 1,
+      "disconnectedPaths": 2,
+      "mechanicalFixesReady": 2,
+      "rawCorpusTokensEst": 4912,
+      "profileSummaryTokensEst": 189,
+      "tokenReductionPct": 96.2,
+      "findingsCommitmentSha256": "sha256:d282aa3594b150e9f2060d1eb608753be13a66ae52c9a3dd9f59b48da8c67e1c",
+      "bytesUploaded": 0
+    },
+    {
+      "corpus": "python-fastapi-worker",
+      "filesScanned": 17,
+      "totalLoc": 1764,
+      "medianLatencyMs": 120.77,
+      "resolutionProgress": 23.8,
+      "totalIssues": 22,
+      "violationsCount": 5,
+      "exposedSecrets": 2,
+      "layers": 1,
+      "sccCycles": 1,
+      "disconnectedPaths": 0,
+      "mechanicalFixesReady": 1,
+      "rawCorpusTokensEst": 9698,
+      "profileSummaryTokensEst": 189,
+      "tokenReductionPct": 98.1,
+      "findingsCommitmentSha256": "sha256:55c6dcf83c452982377cef4c2fcec60a937e27feb789d89f74e2463855369a01",
+      "bytesUploaded": 0
+    },
+    {
+      "corpus": "go-service-ci",
+      "filesScanned": 13,
+      "totalLoc": 557,
+      "medianLatencyMs": 71.98,
+      "resolutionProgress": 34.3,
+      "totalIssues": 21,
+      "violationsCount": 5,
+      "exposedSecrets": 0,
+      "layers": 1,
+      "sccCycles": 0,
+      "disconnectedPaths": 0,
+      "mechanicalFixesReady": 3,
+      "rawCorpusTokensEst": 5922,
+      "profileSummaryTokensEst": 182,
+      "tokenReductionPct": 96.9,
+      "findingsCommitmentSha256": "sha256:b50ea93a5fedc40398ed78423d78a41dec2b17647e4671ff22f9f6e09ca6d2e0",
+      "bytesUploaded": 0
+    }
+  ],
+  "ossRepos": {
+    "schemaVersion": "1.0.0",
+    "status": "local_measured",
+    "runMeta": {
+      "timestampUtc": "2026-12-02T04:32:50.630Z",
+      "platform": "win32-x64",
+      "nodeVersion": "v24.18.0",
+      "cpuCount": 16,
+      "iterations": 3,
+      "ciRunUrl": ""
+    },
+    "handshake": {
+      "toolCount": 12,
+      "index0Tool": "matlock_toc",
+      "instructionsBytes": 584,
+      "toolsPayloadBytes": 8876,
+      "handshakeBytes": 9460,
+      "tokensBpe46": 2057,
+      "tokensDiv4": 2365,
+      "stderrBytes": 0
+    },
+    "compareCodegraph": {
+      "enabled": false,
+      "status": "skipped",
+      "reason": "not requested"
+    },
+    "repos": [
+      {
+        "id": "hono",
+        "name": "Hono",
+        "slug": "honojs/hono",
+        "stack": "TypeScript / JavaScript",
+        "sha": "717dc17cb80bff270ddc557614fe3c3e1b916a1f",
+        "status": "measured",
+        "cloneMs": 1655.2,
+        "totalFiles": 589,
+        "codeFiles": 452,
+        "rawBaseline": {
+          "rawGrepMs": 47.65,
+          "rawGrepOutputBytes": 5444,
+          "rawMatchedFilesCount": 9,
+          "rawMatchedFilesBytes": 351705,
+          "rawUniqueFilesReadCount": 10,
+          "rawUniqueFilesBytes": 369485,
+          "rawTotalBytes": 374929,
+          "rawTokensBpe46": 81507,
+          "rawTokensDiv4": 93733
+        },
+        "matlock": {
+          "filesScanned": 504,
+          "totalFlows": 321,
+          "domainCount": 16,
+          "tocQueryHits": 225,
+          "xrefTotalMatches": 56,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3702,
+          "textBytesTotal": 1453,
+          "structuredTokensBpe46": 805,
+          "structuredTokensDiv4": 926,
+          "unmaskedCapBytes": 5350,
+          "worstCaseUnmaskedReductionPct": 98.6,
+          "measuredReductionPct": 99,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 853.57,
+            "tocWarm": 50.73,
+            "briefCold": 84.98,
+            "briefWarm": 42.58,
+            "impactCold": 136.16,
+            "impactWarm": 133.32,
+            "xrefCold": 176.03,
+            "xrefWarm": 157.88
+          }
+        }
+      },
+      {
+        "id": "fastapi",
+        "name": "FastAPI",
+        "slug": "fastapi/fastapi",
+        "stack": "Python",
+        "sha": "05e6df7e906c3decba377c37548019973f40bf15",
+        "status": "measured",
+        "cloneMs": 4545.3,
+        "totalFiles": 3279,
+        "codeFiles": 1277,
+        "rawBaseline": {
+          "rawGrepMs": 54.9,
+          "rawGrepOutputBytes": 3329,
+          "rawMatchedFilesCount": 5,
+          "rawMatchedFilesBytes": 389180,
+          "rawUniqueFilesReadCount": 5,
+          "rawUniqueFilesBytes": 389180,
+          "rawTotalBytes": 392509,
+          "rawTokensBpe46": 85329,
+          "rawTokensDiv4": 98128
+        },
+        "matlock": {
+          "filesScanned": 1270,
+          "totalFlows": 1336,
+          "domainCount": 6,
+          "tocQueryHits": 181,
+          "xrefTotalMatches": 40,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3739,
+          "textBytesTotal": 1494,
+          "structuredTokensBpe46": 813,
+          "structuredTokensDiv4": 935,
+          "unmaskedCapBytes": 5350,
+          "worstCaseUnmaskedReductionPct": 98.6,
+          "measuredReductionPct": 99,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 1980.26,
+            "tocWarm": 70.43,
+            "briefCold": 109.41,
+            "briefWarm": 98.18,
+            "impactCold": 242.34,
+            "impactWarm": 240.88,
+            "xrefCold": 142.3,
+            "xrefWarm": 124.45
+          }
+        }
+      },
+      {
+        "id": "gin",
+        "name": "Gin",
+        "slug": "gin-gonic/gin",
+        "stack": "Go",
+        "sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+        "status": "measured",
+        "cloneMs": 1023.3,
+        "totalFiles": 130,
+        "codeFiles": 111,
+        "rawBaseline": {
+          "rawGrepMs": 47.85,
+          "rawGrepOutputBytes": 7083,
+          "rawMatchedFilesCount": 13,
+          "rawMatchedFilesBytes": 314472,
+          "rawUniqueFilesReadCount": 13,
+          "rawUniqueFilesBytes": 314472,
+          "rawTotalBytes": 321555,
+          "rawTokensBpe46": 69904,
+          "rawTokensDiv4": 80389
+        },
+        "matlock": {
+          "filesScanned": 105,
+          "totalFlows": 58,
+          "domainCount": 8,
+          "tocQueryHits": 16,
+          "xrefTotalMatches": 87,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3735,
+          "textBytesTotal": 1458,
+          "structuredTokensBpe46": 812,
+          "structuredTokensDiv4": 934,
+          "unmaskedCapBytes": 5350,
+          "worstCaseUnmaskedReductionPct": 98.3,
+          "measuredReductionPct": 98.8,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 907.4,
+            "tocWarm": 39.39,
+            "briefCold": 39.55,
+            "briefWarm": 42.01,
+            "impactCold": 70.62,
+            "impactWarm": 71.37,
+            "xrefCold": 127.66,
+            "xrefWarm": 125.96
+          }
+        }
+      },
+      {
+        "id": "ripgrep",
+        "name": "ripgrep",
+        "slug": "BurntSushi/ripgrep",
+        "stack": "Rust",
+        "sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+        "status": "measured",
+        "cloneMs": 1282.9,
+        "totalFiles": 231,
+        "codeFiles": 112,
+        "rawBaseline": {
+          "rawGrepMs": 34.22,
+          "rawGrepOutputBytes": 10882,
+          "rawMatchedFilesCount": 7,
+          "rawMatchedFilesBytes": 329788,
+          "rawUniqueFilesReadCount": 8,
+          "rawUniqueFilesBytes": 347562,
+          "rawTotalBytes": 358444,
+          "rawTokensBpe46": 77923,
+          "rawTokensDiv4": 89611
+        },
+        "matlock": {
+          "filesScanned": 126,
+          "totalFlows": 87,
+          "domainCount": 14,
+          "tocQueryHits": 17,
+          "xrefTotalMatches": 99,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3662,
+          "textBytesTotal": 1434,
+          "structuredTokensBpe46": 797,
+          "structuredTokensDiv4": 916,
+          "unmaskedCapBytes": 5350,
+          "worstCaseUnmaskedReductionPct": 98.5,
+          "measuredReductionPct": 99,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 2912.24,
+            "tocWarm": 40.24,
+            "briefCold": 29.99,
+            "briefWarm": 29.78,
+            "impactCold": 96.41,
+            "impactWarm": 83.74,
+            "xrefCold": 117.63,
+            "xrefWarm": 116.03
+          }
+        }
+      },
+      {
+        "id": "flutter-samples",
+        "name": "Flutter Samples",
+        "slug": "flutter/samples",
+        "stack": "Dart / Flutter",
+        "sha": "a5bccd247163b1017d2eb9320cf3b94a95ccfb5e",
+        "status": "measured",
+        "cloneMs": 4032.6,
+        "totalFiles": 2887,
+        "codeFiles": 834,
+        "rawBaseline": {
+          "rawGrepMs": 46.57,
+          "rawGrepOutputBytes": 3492,
+          "rawMatchedFilesCount": 14,
+          "rawMatchedFilesBytes": 39965,
+          "rawUniqueFilesReadCount": 15,
+          "rawUniqueFilesBytes": 45087,
+          "rawTotalBytes": 48579,
+          "rawTokensBpe46": 10561,
+          "rawTokensDiv4": 12145
+        },
+        "matlock": {
+          "filesScanned": 933,
+          "totalFlows": 226,
+          "domainCount": 25,
+          "tocQueryHits": 14,
+          "xrefTotalMatches": 14,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3694,
+          "textBytesTotal": 1469,
+          "structuredTokensBpe46": 804,
+          "structuredTokensDiv4": 924,
+          "unmaskedCapBytes": 5350,
+          "worstCaseUnmaskedReductionPct": 89,
+          "measuredReductionPct": 92.4,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 898.4,
+            "tocWarm": 76.04,
+            "briefCold": 167.97,
+            "briefWarm": 71.33,
+            "impactCold": 162.81,
+            "impactWarm": 160.85,
+            "xrefCold": 111.51,
+            "xrefWarm": 110.5
+          }
+        }
+      },
+      {
+        "id": "opentelemetry-demo",
+        "name": "OpenTelemetry Demo",
+        "slug": "open-telemetry/opentelemetry-demo",
+        "stack": "Polyglot Monorepo (Go, C#, TS, Python, Java, Rust)",
+        "sha": "10b10b78725e2a7634b425573b1ffc06ae0d3bd2",
+        "status": "measured",
+        "cloneMs": 2197.7,
+        "totalFiles": 667,
+        "codeFiles": 387,
+        "rawBaseline": {
+          "rawGrepMs": 43.04,
+          "rawGrepOutputBytes": 3683,
+          "rawMatchedFilesCount": 17,
+          "rawMatchedFilesBytes": 75971,
+          "rawUniqueFilesReadCount": 17,
+          "rawUniqueFilesBytes": 75971,
+          "rawTotalBytes": 79654,
+          "rawTokensBpe46": 17317,
+          "rawTokensDiv4": 19914
+        },
+        "matlock": {
+          "filesScanned": 373,
+          "totalFlows": 295,
+          "domainCount": 31,
+          "tocQueryHits": 57,
+          "xrefTotalMatches": 14,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3641,
+          "textBytesTotal": 1446,
+          "structuredTokensBpe46": 792,
+          "structuredTokensDiv4": 911,
+          "unmaskedCapBytes": 5350,
+          "worstCaseUnmaskedReductionPct": 93.3,
+          "measuredReductionPct": 95.4,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 811.11,
+            "tocWarm": 48.24,
+            "briefCold": 60.67,
+            "briefWarm": 34.47,
+            "impactCold": 149.21,
+            "impactWarm": 126.58,
+            "xrefCold": 172.4,
+            "xrefWarm": 171.2
+          }
+        }
+      }
+    ]
+  },
+  "extendedCalibration": {
+    "schemaVersion": "1.0.0",
+    "status": "local_measured",
+    "suite": "extended_12",
+    "runMeta": {
+      "timestampUtc": "2026-11-29T19:35:00.000Z",
+      "platform": "win32-x64",
+      "nodeVersion": "v24.18.0",
+      "cpuCount": 16,
+      "iterations": 3
+    },
+    "repos": [
+      {
+        "id": "gitleaks",
+        "name": "Gitleaks",
+        "slug": "gitleaks/gitleaks",
+        "category": "Security",
+        "stack": "Go",
+        "sha": "5f6ec56c",
+        "status": "measured",
+        "rawBaseline": {
+          "rawTotalBytes": 199461,
+          "rawTokensBpe46": 43362,
+          "rawTokensDiv4": 49866
+        },
+        "matlock": {
+          "filesScanned": 276,
+          "totalFlows": 207,
+          "domainCount": 13,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3720,
+          "structuredTokensBpe46": 809,
+          "structuredTokensDiv4": 930,
+          "measuredReductionPct": 98.1,
+          "worstCaseUnmaskedReductionPct": 97.3,
+          "fixtureFpPct": 0,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 577.09,
+            "tocWarm": 45.79,
+            "briefWarm": 33.76,
+            "impactWarm": 99.94,
+            "xrefWarm": 44.59
+          }
+        }
+      },
+      {
+        "id": "bruno",
+        "name": "Bruno",
+        "slug": "usebruno/bruno",
+        "category": "API Client Monorepo",
+        "stack": "Electron / TypeScript / JavaScript",
+        "sha": "7ebed64e",
+        "status": "measured",
+        "rawBaseline": {
+          "rawTotalBytes": 1527799,
+          "rawTokensBpe46": 332131,
+          "rawTokensDiv4": 381950
+        },
+        "matlock": {
+          "filesScanned": 3438,
+          "totalFlows": 1712,
+          "domainCount": 21,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3721,
+          "structuredTokensBpe46": 809,
+          "structuredTokensDiv4": 931,
+          "measuredReductionPct": 99.8,
+          "worstCaseUnmaskedReductionPct": 99.6,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 6133.7,
+            "tocWarm": 138.01,
+            "briefWarm": 171.79,
+            "impactWarm": 251.32,
+            "xrefWarm": 434.58
+          }
+        }
+      },
+      {
+        "id": "excalidraw",
+        "name": "Excalidraw",
+        "slug": "excalidraw/excalidraw",
+        "category": "Collaborative Canvas",
+        "stack": "TypeScript / React",
+        "sha": "a0d99e71",
+        "status": "measured",
+        "rawBaseline": {
+          "rawTotalBytes": 4487959,
+          "rawTokensBpe46": 975644,
+          "rawTokensDiv4": 1121990
+        },
+        "matlock": {
+          "filesScanned": 930,
+          "totalFlows": 532,
+          "domainCount": 13,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3683,
+          "structuredTokensBpe46": 801,
+          "structuredTokensDiv4": 921,
+          "measuredReductionPct": 99.9,
+          "worstCaseUnmaskedReductionPct": 99.9,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 2434.48,
+            "tocWarm": 64.45,
+            "briefWarm": 57.16,
+            "impactWarm": 381.92,
+            "xrefWarm": 1096.99
+          }
+        }
+      },
+      {
+        "id": "scrcpy",
+        "name": "scrcpy",
+        "slug": "Genymobile/scrcpy",
+        "category": "Audio/Video Mirroring",
+        "stack": "C / Java / Shell",
+        "sha": "c939183a",
+        "status": "measured",
+        "rawBaseline": {
+          "rawTotalBytes": 64584,
+          "rawTokensBpe46": 14041,
+          "rawTokensDiv4": 16146
+        },
+        "matlock": {
+          "filesScanned": 324,
+          "totalFlows": 130,
+          "domainCount": 6,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3687,
+          "structuredTokensBpe46": 802,
+          "structuredTokensDiv4": 922,
+          "measuredReductionPct": 94.3,
+          "worstCaseUnmaskedReductionPct": 91.7,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 1325.16,
+            "tocWarm": 43.87,
+            "briefWarm": 40.25,
+            "impactWarm": 92.57,
+            "xrefWarm": 78.19
+          }
+        }
+      },
+      {
+        "id": "manim",
+        "name": "Manim",
+        "slug": "ManimCommunity/manim",
+        "category": "Mathematical Animation",
+        "stack": "Python / GLSL",
+        "sha": "8c258a00",
+        "status": "measured",
+        "rawBaseline": {
+          "rawTotalBytes": 2458511,
+          "rawTokensBpe46": 534459,
+          "rawTokensDiv4": 614628
+        },
+        "matlock": {
+          "filesScanned": 462,
+          "totalFlows": 232,
+          "domainCount": 7,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3735,
+          "structuredTokensBpe46": 812,
+          "structuredTokensDiv4": 934,
+          "measuredReductionPct": 99.8,
+          "worstCaseUnmaskedReductionPct": 99.8,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 1495.36,
+            "tocWarm": 50.14,
+            "briefWarm": 51.12,
+            "impactWarm": 143.4,
+            "xrefWarm": 471.76
+          }
+        }
+      },
+      {
+        "id": "guitariz",
+        "name": "Guitariz",
+        "slug": "Guitariz/Guitariz",
+        "category": "Music/Audio App",
+        "stack": "TypeScript / React + Python FastAPI / ONNX",
+        "sha": "9fef4256",
+        "status": "measured",
+        "rawBaseline": {
+          "rawTotalBytes": 249781,
+          "rawTokensBpe46": 54301,
+          "rawTokensDiv4": 62446
+        },
+        "matlock": {
+          "filesScanned": 214,
+          "totalFlows": 176,
+          "domainCount": 18,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3691,
+          "structuredTokensBpe46": 803,
+          "structuredTokensDiv4": 923,
+          "measuredReductionPct": 98.5,
+          "worstCaseUnmaskedReductionPct": 97.9,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 824.26,
+            "tocColdUncontended": 824.26,
+            "tocWarm": 42.3,
+            "briefWarm": 34.1,
+            "impactWarm": 120.42,
+            "xrefWarm": 81.38
+          }
+        }
+      },
+      {
+        "id": "infinipaint",
+        "name": "infinipaint",
+        "slug": "ErrorAtLine0/infinipaint",
+        "category": "Creative Paint App",
+        "stack": "C++20 / Vulkan / Skia + Android Java",
+        "sha": "1b1f5ac3",
+        "status": "measured",
+        "rawBaseline": {
+          "rawTotalBytes": 675880,
+          "rawTokensBpe46": 146931,
+          "rawTokensDiv4": 168970
+        },
+        "matlock": {
+          "filesScanned": 466,
+          "totalFlows": 131,
+          "domainCount": 14,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3621,
+          "structuredTokensBpe46": 788,
+          "structuredTokensDiv4": 906,
+          "measuredReductionPct": 99.5,
+          "worstCaseUnmaskedReductionPct": 99.2,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 1434.14,
+            "tocColdUncontended": 1434.14,
+            "tocWarm": 47.11,
+            "briefWarm": 35.22,
+            "impactWarm": 237.13,
+            "xrefWarm": 46.28
+          }
+        }
+      },
+      {
+        "id": "draw-app",
+        "name": "draw-app",
+        "slug": "rafael2903/draw-app",
+        "category": "Drawing App",
+        "stack": "Vanilla TypeScript / HTML5 Canvas",
+        "sha": "b06e7836",
+        "status": "measured",
+        "rawBaseline": {
+          "rawTotalBytes": 49624,
+          "rawTokensBpe46": 10788,
+          "rawTokensDiv4": 12406
+        },
+        "matlock": {
+          "filesScanned": 40,
+          "totalFlows": 33,
+          "domainCount": 4,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3671,
+          "structuredTokensBpe46": 799,
+          "structuredTokensDiv4": 918,
+          "measuredReductionPct": 92.6,
+          "worstCaseUnmaskedReductionPct": 89.2,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 270.12,
+            "tocColdUncontended": 270.12,
+            "tocWarm": 42.56,
+            "briefWarm": 40.83,
+            "impactWarm": 66.49,
+            "xrefWarm": 50.52
+          }
+        }
+      },
+      {
+        "id": "claude-mem",
+        "name": "claude-mem",
+        "slug": "thedotmack/claude-mem",
+        "category": "Agent / Dev Monorepo",
+        "stack": "TypeScript / Bun / SQLite / Python Monorepo",
+        "sha": "ad682a38",
+        "status": "measured",
+        "trackedFiles": 4145,
+        "rawBaseline": {
+          "rawTotalBytes": 1943330,
+          "rawTokensBpe46": 422464,
+          "rawTokensDiv4": 485833
+        },
+        "matlock": {
+          "filesScanned": 3511,
+          "totalFlows": 1900,
+          "domainCount": 35,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3745,
+          "structuredTokensBpe46": 815,
+          "structuredTokensDiv4": 937,
+          "measuredReductionPct": 99.8,
+          "worstCaseUnmaskedReductionPct": 99.7,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 7351.75,
+            "tocColdUncontended": 7351.75,
+            "tocWarm": 71.06,
+            "briefWarm": 85.96,
+            "impactWarm": 257.89,
+            "xrefWarm": 1582.72
+          }
+        }
+      },
+      {
+        "id": "spring-petclinic",
+        "name": "Spring PetClinic",
+        "slug": "spring-projects/spring-petclinic",
+        "category": "Enterprise Java / Spring",
+        "stack": "Java / Spring Boot / JPA / SQL",
+        "sha": "6b2ad3e4",
+        "status": "measured",
+        "trackedFiles": 134,
+        "rawBaseline": {
+          "rawGrepMs": 33.96,
+          "rawGrepOutputBytes": 605,
+          "rawMatchedFilesCount": 2,
+          "rawMatchedFilesBytes": 18578,
+          "rawUniqueFilesReadCount": 3,
+          "rawUniqueFilesBytes": 20876,
+          "rawTotalBytes": 21481,
+          "rawTokensBpe46": 4670,
+          "rawTokensDiv4": 5371
+        },
+        "matlock": {
+          "filesScanned": 85,
+          "totalFlows": 52,
+          "domainCount": 5,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3620,
+          "textBytesTotal": 426,
+          "structuredTokensBpe46": 787,
+          "structuredTokensDiv4": 905,
+          "measuredReductionPct": 83.1,
+          "worstCaseUnmaskedReductionPct": 75.1,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 541.04,
+            "tocWarm": 50.22,
+            "briefWarm": 27.86,
+            "impactWarm": 65.8,
+            "xrefWarm": 42.05
+          }
+        }
+      },
+      {
+        "id": "clean-architecture",
+        "name": "CleanArchitecture",
+        "slug": "ardalis/CleanArchitecture",
+        "category": "Enterprise C# / .NET",
+        "stack": "C# / .NET / ASP.NET Core / EF Core / SQL",
+        "sha": "7aa766ab",
+        "status": "measured",
+        "trackedFiles": 574,
+        "rawBaseline": {
+          "rawGrepMs": 41.14,
+          "rawGrepOutputBytes": 151175,
+          "rawMatchedFilesCount": 146,
+          "rawMatchedFilesBytes": 179056,
+          "rawUniqueFilesReadCount": 146,
+          "rawUniqueFilesBytes": 179056,
+          "rawTotalBytes": 330231,
+          "rawTokensBpe46": 71790,
+          "rawTokensDiv4": 82558
+        },
+        "matlock": {
+          "filesScanned": 437,
+          "totalFlows": 267,
+          "domainCount": 9,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3648,
+          "textBytesTotal": 460,
+          "structuredTokensBpe46": 794,
+          "structuredTokensDiv4": 912,
+          "measuredReductionPct": 98.9,
+          "worstCaseUnmaskedReductionPct": 98.4,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 946.37,
+            "tocWarm": 43.82,
+            "briefWarm": 35.89,
+            "impactWarm": 114.35,
+            "xrefWarm": 59.7
+          }
+        }
+      },
+      {
+        "id": "tone-js",
+        "name": "Tone.js",
+        "slug": "Tonejs/Tone.js",
+        "category": "WebAudio DSP Library",
+        "stack": "TypeScript / WebAudio DSP",
+        "sha": "b48d2990",
+        "status": "measured",
+        "trackedFiles": 554,
+        "rawBaseline": {
+          "rawGrepMs": 40.45,
+          "rawGrepOutputBytes": 30751,
+          "rawMatchedFilesCount": 81,
+          "rawMatchedFilesBytes": 376224,
+          "rawUniqueFilesReadCount": 81,
+          "rawUniqueFilesBytes": 376224,
+          "rawTotalBytes": 406975,
+          "rawTokensBpe46": 88473,
+          "rawTokensDiv4": 101744
+        },
+        "matlock": {
+          "filesScanned": 471,
+          "totalFlows": 219,
+          "domainCount": 6,
+          "coordinatesMasked": true,
+          "structuredBytesTotal": 3701,
+          "textBytesTotal": 464,
+          "structuredTokensBpe46": 805,
+          "structuredTokensDiv4": 926,
+          "measuredReductionPct": 99.1,
+          "worstCaseUnmaskedReductionPct": 98.7,
+          "stderrBytes": 0,
+          "latencyMs": {
+            "tocCold": 780.42,
+            "tocWarm": 42.81,
+            "briefWarm": 39.6,
+            "impactWarm": 127.47,
+            "xrefWarm": 165.62
+          }
+        }
+      }
+    ],
+    "timestampUtc": "2026-12-02T04:32:50.630Z"
+  }
+}

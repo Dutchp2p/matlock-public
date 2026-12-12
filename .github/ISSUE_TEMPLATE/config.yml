@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Get Started, OS Downloads & IDE/Agent Setup (Windows, Linux, GoogleBook & macOS arm64)
+    url: https://matlock.dutchp2p.com/en/get-started
+    about: Download native installers, verify SHA256SUMS, and connect 24+ IDEs, agents, and containers over local stdio.
+  - name: Online Documentation, Benchmarks & Owner's Manual
+    url: https://matlock.dutchp2p.com/en/docs
+    about: Read the online documentation (/en/docs), live benchmarks (/en/docs#benchmarks), Manual (/en/manual), and Agents guide (/en/agents).
+  - name: Contact, Licensing & Private Support
+    url: https://matlock.dutchp2p.com/en/contact/
+    about: Reach Dutch P2P privately for licensing, billing, enterprise, or general support inquiries.
+  - name: Security Vulnerability Disclosure
+    url: https://matlock.dutchp2p.com/en/security
+    about: Report security vulnerabilities privately via GitHub Security Advisories or the /en/security reporting guide.

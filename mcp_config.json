@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "matlock-mcp": {
+      "command": "matlock-mcp",
+      "args": [
+        "--stdio",
+        "--headless",
+        "--no-coverage"
+      ]
+    }
+  }
+}

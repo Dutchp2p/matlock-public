@@ -1,0 +1,19 @@
+repo,stack,sha,files_scanned,total_flows,raw_files_read,raw_total_bytes,raw_tokens_bpe46,raw_tokens_div4,matlock_structured_bytes,matlock_text_bytes,matlock_tokens_bpe46,unmasked_cap_bytes,worst_case_reduction_pct,measured_reduction_pct,toc_cold_ms,toc_warm_ms,brief_cold_ms,brief_warm_ms,impact_cold_ms,impact_warm_ms,xref_cold_ms,xref_warm_ms,coordinates_masked,stderr_bytes,status,suite
+hono,TypeScript / JavaScript,717dc17cb80bff270ddc557614fe3c3e1b916a1f,504,321,10,374929,81507,93733,3702,1453,805,5350,98.6,99,853.57,50.73,84.98,42.58,136.16,133.32,176.03,157.88,true,0,measured,core_6
+fastapi,Python,05e6df7e906c3decba377c37548019973f40bf15,1270,1336,5,392509,85329,98128,3739,1494,813,5350,98.6,99,1980.26,70.43,109.41,98.18,242.34,240.88,142.3,124.45,true,0,measured,core_6
+gin,Go,eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8,105,58,13,321555,69904,80389,3735,1458,812,5350,98.3,98.8,907.4,39.39,39.55,42.01,70.62,71.37,127.66,125.96,true,0,measured,core_6
+ripgrep,Rust,3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f,126,87,8,358444,77923,89611,3662,1434,797,5350,98.5,99,2912.24,40.24,29.99,29.78,96.41,83.74,117.63,116.03,true,0,measured,core_6
+flutter-samples,Dart / Flutter,a5bccd247163b1017d2eb9320cf3b94a95ccfb5e,933,226,15,48579,10561,12145,3694,1469,804,5350,89,92.4,898.4,76.04,167.97,71.33,162.81,160.85,111.51,110.5,true,0,measured,core_6
+opentelemetry-demo,"Polyglot Monorepo (Go, C#, TS, Python, Java, Rust)",10b10b78725e2a7634b425573b1ffc06ae0d3bd2,373,295,17,79654,17317,19914,3641,1446,792,5350,93.3,95.4,811.11,48.24,60.67,34.47,149.21,126.58,172.4,171.2,true,0,measured,core_6
+gitleaks,Go,5f6ec56c,276,207,,199461,43362,49866,3720,,809,5350,97.3,98.1,577.09,45.79,,33.76,,99.94,,44.59,true,0,measured,extended_12
+bruno,Electron / TypeScript / JavaScript,7ebed64e,3438,1712,,1527799,332131,381950,3721,,809,5350,99.6,99.8,6133.7,138.01,,171.79,,251.32,,434.58,true,0,measured,extended_12
+excalidraw,TypeScript / React,a0d99e71,930,532,,4487959,975644,1121990,3683,,801,5350,99.9,99.9,2434.48,64.45,,57.16,,381.92,,1096.99,true,0,measured,extended_12
+scrcpy,C / Java / Shell,c939183a,324,130,,64584,14041,16146,3687,,802,5350,91.7,94.3,1325.16,43.87,,40.25,,92.57,,78.19,true,0,measured,extended_12
+manim,Python / GLSL,8c258a00,462,232,,2458511,534459,614628,3735,,812,5350,99.8,99.8,1495.36,50.14,,51.12,,143.4,,471.76,true,0,measured,extended_12
+guitariz,TypeScript / React + Python FastAPI / ONNX,9fef4256,214,176,,249781,54301,62446,3691,,803,5350,97.9,98.5,824.26,42.3,,34.1,,120.42,,81.38,true,0,measured,extended_12
+infinipaint,C++20 / Vulkan / Skia + Android Java,1b1f5ac3,466,131,,675880,146931,168970,3621,,788,5350,99.2,99.5,1434.14,47.11,,35.22,,237.13,,46.28,true,0,measured,extended_12
+draw-app,Vanilla TypeScript / HTML5 Canvas,b06e7836,40,33,,49624,10788,12406,3671,,799,5350,89.2,92.6,270.12,42.56,,40.83,,66.49,,50.52,true,0,measured,extended_12
+claude-mem,TypeScript / Bun / SQLite / Python Monorepo,ad682a38,3511,1900,,1943330,422464,485833,3745,,815,5350,99.7,99.8,7351.75,71.06,,85.96,,257.89,,1582.72,true,0,measured,extended_12
+spring-petclinic,Java / Spring Boot / JPA / SQL,6b2ad3e4,85,52,3,21481,4670,5371,3620,426,787,5350,75.1,83.1,541.04,50.22,,27.86,,65.8,,42.05,true,0,measured,extended_12
+clean-architecture,C# / .NET / ASP.NET Core / EF Core / SQL,7aa766ab,437,267,146,330231,71790,82558,3648,460,794,5350,98.4,98.9,946.37,43.82,,35.89,,114.35,,59.7,true,0,measured,extended_12
+tone-js,TypeScript / WebAudio DSP,b48d2990,471,219,81,406975,88473,101744,3701,464,805,5350,98.7,99.1,780.42,42.81,,39.6,,127.47,,165.62,true,0,measured,extended_12

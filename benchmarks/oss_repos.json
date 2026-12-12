@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "cloneStrategy": "git init + git fetch --depth 1 --filter=blob:none <url> <sha> + git checkout FETCH_HEAD",
+  "rawBaselinePolicy": "Fixed-string git grep across hand-authored source files (excluding generated protobufs, lockfiles, and Markdown docs) plus exact UTF-8 byte reads of matched source files and target brief/impact files.",
+  "repos": [
+    {
+      "id": "hono",
+      "name": "Hono",
+      "slug": "honojs/hono",
+      "url": "https://github.com/honojs/hono.git",
+      "stack": "TypeScript / JavaScript",
+      "sha": "717dc17cb80bff270ddc557614fe3c3e1b916a1f",
+      "verifiedTotalFiles": 589,
+      "verifiedCodeFiles": 452,
+      "querySpec": {
+        "briefFile": "src/hono-base.ts",
+        "impactFile": "src/context.ts",
+        "xrefSymbol": "HonoRequest",
+        "tocQuery": "router",
+        "sourcePathspecs": ["*.ts", "*.tsx", "*.js", "*.mjs", "*.cjs"],
+        "excludePathspecs": [":!**/*.md", ":!**/*lock*"]
+      }
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "slug": "fastapi/fastapi",
+      "url": "https://github.com/fastapi/fastapi.git",
+      "stack": "Python",
+      "sha": "05e6df7e906c3decba377c37548019973f40bf15",
+      "verifiedTotalFiles": 3279,
+      "verifiedCodeFiles": 1277,
+      "querySpec": {
+        "briefFile": "fastapi/routing.py",
+        "impactFile": "fastapi/dependencies/utils.py",
+        "xrefSymbol": "Dependant",
+        "tocQuery": "dependencies",
+        "sourcePathspecs": ["*.py"],
+        "excludePathspecs": [":!docs/**", ":!**/*.md"]
+      }
+    },
+    {
+      "id": "gin",
+      "name": "Gin",
+      "slug": "gin-gonic/gin",
+      "url": "https://github.com/gin-gonic/gin.git",
+      "stack": "Go",
+      "sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+      "verifiedTotalFiles": 130,
+      "verifiedCodeFiles": 111,
+      "querySpec": {
+        "briefFile": "gin.go",
+        "impactFile": "context.go",
+        "xrefSymbol": "HandlerFunc",
+        "tocQuery": "gin",
+        "sourcePathspecs": ["*.go"],
+        "excludePathspecs": [":!docs/**", ":!**/*.md"]
+      }
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "slug": "BurntSushi/ripgrep",
+      "url": "https://github.com/BurntSushi/ripgrep.git",
+      "stack": "Rust",
+      "sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "verifiedTotalFiles": 231,
+      "verifiedCodeFiles": 112,
+      "querySpec": {
+        "briefFile": "crates/core/search.rs",
+        "impactFile": "crates/ignore/src/walk.rs",
+        "xrefSymbol": "WalkBuilder",
+        "tocQuery": "search",
+        "sourcePathspecs": ["*.rs"],
+        "excludePathspecs": [":!**/*.md"]
+      }
+    },
+    {
+      "id": "flutter-samples",
+      "name": "Flutter Samples",
+      "slug": "flutter/samples",
+      "url": "https://github.com/flutter/samples.git",
+      "stack": "Dart / Flutter",
+      "sha": "a5bccd247163b1017d2eb9320cf3b94a95ccfb5e",
+      "verifiedTotalFiles": 2887,
+      "verifiedCodeFiles": 834,
+      "querySpec": {
+        "briefFile": "compass_app/app/lib/routing/router.dart",
+        "impactFile": "compass_app/app/lib/data/repositories/booking/booking_repository.dart",
+        "xrefSymbol": "BookingRepository",
+        "tocQuery": "booking",
+        "sourcePathspecs": ["*.dart"],
+        "excludePathspecs": [":!**/*.md"]
+      }
+    },
+    {
+      "id": "opentelemetry-demo",
+      "name": "OpenTelemetry Demo",
+      "slug": "open-telemetry/opentelemetry-demo",
+      "url": "https://github.com/open-telemetry/opentelemetry-demo.git",
+      "stack": "Polyglot Monorepo (Go, C#, TS, Python, Java, Rust)",
+      "sha": "10b10b78725e2a7634b425573b1ffc06ae0d3bd2",
+      "verifiedTotalFiles": 667,
+      "verifiedCodeFiles": 387,
+      "querySpec": {
+        "briefFile": "src/checkout/main.go",
+        "impactFile": "src/cart/src/cartstore/ICartStore.cs",
+        "xrefSymbol": "EmptyCart",
+        "tocQuery": "checkout",
+        "sourcePathspecs": ["src/"],
+        "excludePathspecs": [
+          ":!**/generated/**",
+          ":!**/genproto/**",
+          ":!**/protos/**",
+          ":!**/*.pb.*",
+          ":!**/*.md",
+          ":!**/*lock*",
+          ":!**/*.json"
+        ]
+      }
+    }
+  ]
+}

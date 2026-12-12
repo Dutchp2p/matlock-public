@@ -1,0 +1,53 @@
+name: False Positive Report (Built-In Standards Checks)
+description: Report a false-positive finding on a built-in standards-anchored check across supported language ecosystems or Cross-OS Pre-CI.
+title: "[False Positive]: "
+labels: ["false-positive", "rules-engine"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template when a built-in check flags safe, idiomatic code. Bug reports, questions, and pull requests are welcome in any of our 9 supported languages (English, Español, Português, Français, Deutsch, 简体中文, العربية, 日本語, 한국어).
+        **Redaction Guardrail:** NEVER paste `MATLOCK-V2.*` license keys, 24-character Pro Order Tokens, `MLK-*` Gas-Tank LIDs, `MLK-AUTH-*` relay codes, credentials, or proprietary business logic. Sanitize variable names to minimal generic placeholders.
+        *Note:* On Matlock Pro you can immediately silence any false positive locally using **Send & Ignore** or the 5-scope **Ignored items** manager in your local OS user profile with zero score penalty, and AI agents can report scrubbed false positives via `matlock_help(action: "report_issue", category: "scanner_false_positive")`.
+        *Links:* [Docs](https://matlock.dutchp2p.com/en/docs) · [Get Started](https://matlock.dutchp2p.com/en/get-started) · [Private Support](https://matlock.dutchp2p.com/en/contact/)
+  - type: input
+    id: rule_code
+    attributes:
+      label: Check ID & Name
+      description: Which built-in check triggered?
+      placeholder: "e.g., Raw SQL Interpolation [CWE-89] or Case-Sensitivity Path Mismatch [POSIX]"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language Ecosystem
+      options:
+        - Dart & Flutter (.dart)
+        - Java (.java)
+        - Python (.py)
+        - Rust (.rs)
+        - Go (.go)
+        - TypeScript / JavaScript (.ts, .tsx, .js, .jsx)
+        - C / C++ (.c, .cpp, .cc, .h, .hpp)
+        - Kotlin (.kt, .kts)
+        - SQL (.sql)
+        - Shell / GitHub Actions & CI Workflows (.sh, .yml, .yaml)
+        - Pre-Push & Cross-OS CI (POSIX / Pre-CI)
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal Sanitized Code Snippet
+      description: Provide a minimal 3-10 line sanitized snippet that triggers the false positive.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why is this pattern safe?
+      description: Explain the guard, framework invariant, or type constraint that makes this pattern safe in production.
+    validations:
+      required: true

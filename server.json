@@ -1,0 +1,619 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.dutchp2p.matlock/matlock-mcp",
+  "title": "Matlock DevTools — Agent & Developer Tools (Local MCP)",
+  "description": "Matlock DevTools: 12 local/container AI agent & dev tools — sticky map, pre-CI/CD dry runs, protected tests & compliance; 89%–98% fewer tokens (0 uploads).",
+  "version": "1.0.0",
+  "websiteUrl": "https://matlock.dutchp2p.com/en/agents",
+  "repository": {
+    "url": "https://github.com/Dutchp2p/matlock-public",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://matlock.dutchp2p.com/assets/img/logo.svg",
+      "mimeType": "image/svg+xml"
+    },
+    {
+      "src": "https://matlock.dutchp2p.com/favicon-96.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "96x96"
+      ]
+    },
+    {
+      "src": "https://matlock.dutchp2p.com/assets/img/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@dutchp2p/matlock-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--stdio"
+        },
+        {
+          "type": "named",
+          "name": "--headless"
+        },
+        {
+          "type": "named",
+          "name": "--no-coverage"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MATLOCK_LICENSE_KEY",
+          "description": "Optional 24-char Workstation Pro license key for unlimited local GUI and headless MCP runs.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_GAS_KEY",
+          "description": "Optional MLK_GAS_* pay-per-run key for headless matlock-mcp and ephemeral cloud sandboxes.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_AGENT_ID",
+          "description": "Optional worker identifier isolating parallel swarm scan cursors and work leases.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MATLOCK_STATE_DIR",
+          "description": "Optional directory override for Matlock headless config, state, and local seal storage.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
+      "registryType": "pypi",
+      "identifier": "matlock-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--stdio"
+        },
+        {
+          "type": "named",
+          "name": "--headless"
+        },
+        {
+          "type": "named",
+          "name": "--no-coverage"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MATLOCK_LICENSE_KEY",
+          "description": "Optional 24-char Workstation Pro license key for unlimited local GUI and headless MCP runs.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_GAS_KEY",
+          "description": "Optional MLK_GAS_* pay-per-run key for headless matlock-mcp and ephemeral cloud sandboxes.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_AGENT_ID",
+          "description": "Optional worker identifier isolating parallel swarm scan cursors and work leases.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MATLOCK_STATE_DIR",
+          "description": "Optional directory override for Matlock headless config, state, and local seal storage.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/dutchp2p/matlock-mcp:1.0.0",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--stdio"
+        },
+        {
+          "type": "named",
+          "name": "--headless"
+        },
+        {
+          "type": "named",
+          "name": "--no-coverage"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MATLOCK_LICENSE_KEY",
+          "description": "Optional 24-char Workstation Pro license key for unlimited local GUI and headless MCP runs.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_GAS_KEY",
+          "description": "Optional MLK_GAS_* pay-per-run key for headless matlock-mcp and ephemeral cloud sandboxes.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_AGENT_ID",
+          "description": "Optional worker identifier isolating parallel swarm scan cursors and work leases.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MATLOCK_STATE_DIR",
+          "description": "Optional directory override for Matlock headless config, state, and local seal storage.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://matlock.dutchp2p.com/download/matlock-mcp-linux-x64",
+      "version": "1.0.0",
+      "os": "linux",
+      "arch": "x64",
+      "sha256SumsUrl": "https://matlock.dutchp2p.com/download/SHA256SUMS",
+      "installScriptUrl": "https://matlock.dutchp2p.com/agent-install.sh",
+      "transport": {
+        "type": "stdio",
+        "command": "matlock-mcp",
+        "args": [
+          "--stdio",
+          "--headless",
+          "--no-coverage"
+        ]
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--stdio"
+        },
+        {
+          "type": "named",
+          "name": "--headless"
+        },
+        {
+          "type": "named",
+          "name": "--no-coverage"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MATLOCK_LICENSE_KEY",
+          "description": "Optional 24-char Workstation Pro license key for unlimited local GUI and headless MCP runs.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_GAS_KEY",
+          "description": "Optional MLK_GAS_* pay-per-run key for headless matlock-mcp and ephemeral cloud sandboxes.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_AGENT_ID",
+          "description": "Optional worker identifier isolating parallel swarm scan cursors and work leases.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MATLOCK_STATE_DIR",
+          "description": "Optional directory override for Matlock headless config, state, and local seal storage.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://matlock.dutchp2p.com/download/matlock-mcp-linux-arm64",
+      "version": "1.0.0",
+      "os": "linux",
+      "arch": "arm64",
+      "sha256SumsUrl": "https://matlock.dutchp2p.com/download/SHA256SUMS",
+      "installScriptUrl": "https://matlock.dutchp2p.com/agent-install.sh",
+      "transport": {
+        "type": "stdio",
+        "command": "matlock-mcp",
+        "args": [
+          "--stdio",
+          "--headless",
+          "--no-coverage"
+        ]
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--stdio"
+        },
+        {
+          "type": "named",
+          "name": "--headless"
+        },
+        {
+          "type": "named",
+          "name": "--no-coverage"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MATLOCK_LICENSE_KEY",
+          "description": "Optional 24-char Workstation Pro license key for unlimited local GUI and headless MCP runs.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_GAS_KEY",
+          "description": "Optional MLK_GAS_* pay-per-run key for headless matlock-mcp and ephemeral cloud sandboxes.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_AGENT_ID",
+          "description": "Optional worker identifier isolating parallel swarm scan cursors and work leases.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MATLOCK_STATE_DIR",
+          "description": "Optional directory override for Matlock headless config, state, and local seal storage.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://matlock.dutchp2p.com/download/matlock-mcp-macos-arm64",
+      "version": "1.0.0",
+      "os": "darwin",
+      "arch": "arm64",
+      "sha256SumsUrl": "https://matlock.dutchp2p.com/download/SHA256SUMS",
+      "installScriptUrl": "https://matlock.dutchp2p.com/agent-install.sh",
+      "transport": {
+        "type": "stdio",
+        "command": "matlock-mcp",
+        "args": [
+          "--stdio",
+          "--headless",
+          "--no-coverage"
+        ]
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--stdio"
+        },
+        {
+          "type": "named",
+          "name": "--headless"
+        },
+        {
+          "type": "named",
+          "name": "--no-coverage"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MATLOCK_LICENSE_KEY",
+          "description": "Optional 24-char Workstation Pro license key for unlimited local GUI and headless MCP runs.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_GAS_KEY",
+          "description": "Optional MLK_GAS_* pay-per-run key for headless matlock-mcp and ephemeral cloud sandboxes.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_AGENT_ID",
+          "description": "Optional worker identifier isolating parallel swarm scan cursors and work leases.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MATLOCK_STATE_DIR",
+          "description": "Optional directory override for Matlock headless config, state, and local seal storage.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://matlock.dutchp2p.com/download/matlock-mcp-windows-x64.exe",
+      "version": "1.0.0",
+      "os": "win32",
+      "arch": "x64",
+      "sha256SumsUrl": "https://matlock.dutchp2p.com/download/SHA256SUMS",
+      "installScriptUrl": "https://matlock.dutchp2p.com/agent-install.ps1",
+      "transport": {
+        "type": "stdio",
+        "command": "matlock-mcp",
+        "args": [
+          "--stdio",
+          "--headless",
+          "--no-coverage"
+        ]
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--stdio"
+        },
+        {
+          "type": "named",
+          "name": "--headless"
+        },
+        {
+          "type": "named",
+          "name": "--no-coverage"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MATLOCK_LICENSE_KEY",
+          "description": "Optional 24-char Workstation Pro license key for unlimited local GUI and headless MCP runs.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_GAS_KEY",
+          "description": "Optional MLK_GAS_* pay-per-run key for headless matlock-mcp and ephemeral cloud sandboxes.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MATLOCK_AGENT_ID",
+          "description": "Optional worker identifier isolating parallel swarm scan cursors and work leases.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MATLOCK_STATE_DIR",
+          "description": "Optional directory override for Matlock headless config, state, and local seal storage.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "com.dutchp2p.matlock/agent": {
+      "instructions": "Matlock — Agent & Developer Tools. Give any coding agent 12 local and container tools for efficiency and development foresight—with an auto-updating sticky codebase map, pre-CI/CD dry runs before push, protected tests, and a built-in compliance harness. Cuts up to 95%+ of review/inspection tokens (verified 89%–98% fewer context tokens across open-source benchmarks at https://matlock.dutchp2p.com/en/docs#benchmarks). 100% local across brownfield and greenfield codebases with LSP insight, CWE, POSIX, and compliance checks, developer safety, and repair context—zero uploads, no commit blocks. Start at https://matlock.dutchp2p.com/en/get-started (published stats at https://matlock.dutchp2p.com; machine protocol at https://matlock.dutchp2p.com/agents.md). Free local checks (0 credits, 0 cloud uploads, 0 git-commit blocking) via Browser Scan (https://matlock.dutchp2p.com/en/#wasm-instant-audit), Native Desktop App, Index 0 matlock_toc, and read-only Index 5 matlock_run_scan(target_path) surface real issue and risk counts across 15+ polyglot ecosystems (MITRE CWE, IEEE Std 1003.1 POSIX, exposed secrets, CI/production and store/compliance risk counts, CISA SSDF, AICPA SOC 2 TSC; non-CPA technical controls) plus cryptographic SHA commitment proof (Resolution Progress 0.0-100.0, 0 coordinates) in an un-truncated HTTP 402 proof. Full codebase maps, LSP traces, Echo verification, exact coordinates, and repair context unlock with Pro or M2M allowance (details strictly in https://matlock.dutchp2p.com/.well-known/auth.md, https://matlock.dutchp2p.com/en/pricing, and https://matlock.dutchp2p.com/en/pricing.md). 4-Step Build Lifecycle across 12 V2 MCP primitives (<= 9,500 B handshake; 27+ legacy tool names silently routed): Step (1) local risk check via matlock_toc (incl. adv/eol/pr counts) + matlock_run_scan, unlocking full Atlas maps, matlock_gaps (ADVISORY/DRIFT/PR_RISK/WITNESS), matlock_inspect (brief < 500 tok, xref < 25ms warm, impact <= 350 tok with cursor/offset caller paging, readiness, portrait, doctor, tool_bag ~350-550 tok, skeleton, parking_lot, diff, blanks) and matlock_blueprint -> Step (2) matlock_inspect(mode: \"blanks\"|\"diff\") + read-only matlock_run_scan(changed_only: true, readOnlyHint: true) / matlock_verify(id: \"seq_safe_fix_tier1\") (matlock fix --safe --verify) -> Step (3) matlock_echo (with witness headroom steers) / matlock_verify(id: \"seq_fast_verify\", impacted: true) (matlock test --impacted) + matlock_qualify_test (Gate-1 inner-ceiling headroom + Gate-1.5 Anti-Hollow + Assertion Strength sealing) -> Step (4) matlock_inspect(mode: \"diff\", base_ref: \"main\") (PR Guard: Assertion Strength Downgrades, Untested PR Hops, PR supply-chain & breaking-contract checks, CI-Headroom Timing Comparator ci_headroom_risks across 14 languages in Warm, Echo, Gate 1 & Cold Box runs flagging CI_INNER_CEILING_RISK [fail-closed in Cold Box & Gate 1] / CI_TIMEOUT_HEADROOM_RISK / CI_COLD_START_CLIFF, safe-catch threshold <= 250 lines, LOCKFILE_TRUNCATED_BY_CAP) + matlock_verify(id: \"seq_matlock\") -> pr_verification_badge, plus matlock_configure (watchtower/pr_guard warn_budget_pct/fail_budget_pct/fail_on_headroom_risk/ci_headroom_multiplier) and 0-credit matlock_help(action: \"manual\"|\"standard\", Ch. 14) / https://matlock.dutchp2p.com/en/manual.md. Living Intelligence, CI-Headroom & Global 22-Provider CI/CD: one-way Ed25519-signed intel_pack.v1 CVE/EOL packs matched 100% locally (0 uploads, air-gap --intel-file), Watchtower multi-workspace drift radar (yielding cleanly on active runs; human-only time-bounded advisory waivers), Warm/Cold Box CI-Headroom projection (MATLOCK_CI_HEADROOM_MULTIPLIER) plus brittle wall-clock/teardown flake & 20,000 B always-loaded instruction-file budget checks, and PR Guard multi-format emitters (matlock diff --format=pr-card|sarif|gitlab|bitbucket|azure|junit|json; docs/ci_templates/). Efficiency proof: <= 9,500 B 12-tool V2 handshake, < 25ms warm xref/skeleton (cursor/regex/filters), < 500-token mode: \"brief\", < 300-token profile_summary, <= 350-tok compact impact, < 500 B failure_capsule, ~350-550-token mode: \"tool_bag\" (matlock-mcp toolbag), matlock toc|trace|echo|gaps|portrait, matlock profile [--diff-base=<ref>] [--check-off], dedup_by_rule, if_none_match, zero-lock context_sprawl_advisory + 2-Tier Loop Breaker (< 200-token session_handoff.json), agent_id isolation, SARIF 2.1.0, outbound TLS SMTP, and 2-line setup for Cloudflare ContainerHarness / Codex (cloudflare/debian-trixie), Docker, E2B & Firecracker (saving up to 10,000+ LLM context & retry tokens*1). Parallel multi-agent lane hygiene (Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Windsurf, Cline, CI): isolate per-lane locks with MATLOCK_AGENT_ID, keep writable file scopes disjoint per worker, pass read-only MATLOCK_SHARED_NAV_CACHE for < 400ms warm hydration in ephemeral states, invoke one-shot --json CLI commands (matlock-mcp toc --json, matlock-mcp profile --json, matlock-mcp diff --json, matlock-mcp watchtower --json, matlock-mcp update --intel --json, matlock-mcp scan . --json, matlock-mcp test --impacted --json, matlock-mcp check --json, matlock-mcp seal verify <file> --json), and inspect un-truncated HTTP 402 resolution_progress= proofs. Human UI labels match 1:1 (Resolution Progress, Most Errors, Fix Order, Preview Diff, Apply Safe Fixes, Undo, Copy Packet for Agent, Copy Next Blank for Agent, Local AI (Compact), \"Sync with Headless\").",
+      "compatibleClients": [
+        "Perplexity Teammates",
+        "OpenAI Dots",
+        "Claude Duet",
+        "Devin",
+        "AWS Kiro",
+        "Manus",
+        "VS Code",
+        "Visual Studio",
+        "GitHub Copilot",
+        "GitHub Agentic Workflows",
+        "Cursor",
+        "Claude Code",
+        "Google Antigravity",
+        "Google Gemini",
+        "Google Gemini CLI",
+        "OpenAI Codex",
+        "Windsurf",
+        "Xcode",
+        "JetBrains IntelliJ IDEA",
+        "Android Studio",
+        "PyCharm",
+        "Junie",
+        "Trae IDE",
+        "Tongyi Lingma",
+        "Qoder",
+        "CodeBuddy",
+        "Zed",
+        "Cline",
+        "Roo Code",
+        "Continue.dev",
+        "OpenCode",
+        "Amazon Q",
+        "Aider",
+        "OpenHands",
+        "Goose",
+        "Kimi Code CLI",
+        "Qwen Code",
+        "Qwen-Agent",
+        "DeepSeek",
+        "Baidu ERNIE",
+        "Zhipu GLM",
+        "Mistral",
+        "Solar",
+        "EXAONE",
+        "PLaMo",
+        "Jais",
+        "Grok",
+        "Hugging Face smolagents",
+        "Ollama",
+        "vLLM",
+        "SGLang",
+        "LM Studio",
+        "LangChain",
+        "Pydantic AI",
+        "LiteLLM",
+        "OpenRouter",
+        "LiveKit",
+        "Pipecat",
+        "Cloudflare Agents SDK",
+        "Cloudflare ContainerHarness",
+        "Cloudflare Sandboxes",
+        "Cloudflare Browser Run",
+        "WebMCP",
+        "AWS Bedrock AgentCore",
+        "Google Cloud Run",
+        "Docker",
+        "Podman",
+        "nerdctl",
+        "Finch",
+        "Azure Container Apps",
+        "Vercel Sandbox",
+        "E2B",
+        "Firecracker",
+        "Fly.io Machines",
+        "Northflank",
+        "Modal",
+        "Daytona"
+      ],
+      "keywords": [
+        "prevent AI test tampering",
+        "MCP token reducer",
+        "AST compliance guardrail",
+        "local codebase insight",
+        "living-intel",
+        "watchtower",
+        "pr-guard",
+        "anti-hollow-tests",
+        "global-cicd",
+        "code-verification",
+        "lsp",
+        "ast",
+        "cwe",
+        "posix",
+        "ssdf",
+        "soc2",
+        "mcp"
+      ],
+      "efficiencyProof": {
+        "warmNav": "<25ms",
+        "brief": "<500tok",
+        "failureCapsule": "<500B",
+        "impact": "<=350tok",
+        "refill": "4-stablecoin"
+      },
+      "coldStartEntryTool": "matlock_toc",
+      "directColdScanTool": "matlock_run_scan",
+      "optionalInspectTool": "matlock_inspect",
+      "progressiveToolBagMode": "tool_bag",
+      "surgicalBriefMode": "brief",
+      "handshakeCeilingBytes": 9500,
+      "toolsCount": 12,
+      "legacyAliasesSupported": 27,
+      "primarySequenceId": "seq_matlock",
+      "livingIntelManifestUrl": "https://matlock.dutchp2p.com/api/v1/intel/latest",
+      "globalCicdProvidersCount": 22,
+      "prompts": {
+        "count": 3,
+        "listChanged": false,
+        "names": [
+          "matlock-verify-before-push",
+          "matlock-fix-top-findings",
+          "matlock-setup-action-chain"
+        ]
+      },
+      "resourcesListSupported": true,
+      "readOnlyAnnotations": true,
+      "flatJsonSchema": true,
+      "sarifFormat": "2.1.0",
+      "cliSubcommands": [
+        "toc",
+        "trace",
+        "echo",
+        "gaps",
+        "portrait",
+        "diff",
+        "watchtower",
+        "update",
+        "scan",
+        "profile",
+        "fix",
+        "doctor",
+        "toolbag",
+        "precommit",
+        "gate",
+        "send-alert",
+        "status",
+        "activate",
+        "init",
+        "check",
+        "seal",
+        "test",
+        "telemetry"
+      ],
+      "gasTankSurfaceScope": "headless_and_cloud_vm_only",
+      "badgeSvgUrl": "https://matlock.dutchp2p.com/badge/verified.svg",
+      "npxCommand": "npx -y @dutchp2p/matlock-mcp",
+      "uvxCommand": "uvx matlock-mcp",
+      "ociContainerImage": "ghcr.io/dutchp2p/matlock-mcp:1.0.0",
+      "edgeWasmPackage": "@dutchp2p/matlock-edge-wasm",
+      "cloudSandboxModes": [
+        "linux_oci_stdio",
+        "wintercg_isolate_wasm"
+      ],
+      "freeTrialPasses": 0,
+      "postPaymentChangedOnlyGracePasses": 3,
+      "postPaymentGraceWindowMinutes": 10,
+      "zeroQuoteDirectTransfer": true,
+      "oneCallScanSettlementParam": "transaction_signature",
+      "proLicenseKeyParam": "license_key",
+      "paymentBridgeEndpoint": "https://matlock.dutchp2p.com/relay",
+      "relayEndpoint": "https://matlock.dutchp2p.com/relay",
+      "quoteEndpoint": "https://matlock.dutchp2p.com/pay/agent/quote",
+      "statusEndpoint": "https://matlock.dutchp2p.com/pay/agent/status",
+      "topoffEndpoint": "https://matlock.dutchp2p.com/pay/agent/topoff",
+      "evmVerifyEndpoint": "https://matlock.dutchp2p.com/pay/evm/verify",
+      "x402Version": 2,
+      "caip2Network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "supportedNetworks": [
+        "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "eip155:8453",
+        "eip155:137"
+      ],
+      "supportedAssets": [
+        "solana_usdc",
+        "solana_pyusd",
+        "base_usdc",
+        "polygon_usdc"
+      ],
+      "agentCard": "https://matlock.dutchp2p.com/.well-known/agent-card.json",
+      "agentSkillsIndexUrl": "https://matlock.dutchp2p.com/.well-known/agent-skills/index.json",
+      "apiCatalogUrl": "https://matlock.dutchp2p.com/.well-known/api-catalog",
+      "authDocsUrl": "https://matlock.dutchp2p.com/.well-known/auth.md",
+      "agentsProtocolUrl": "https://matlock.dutchp2p.com/agents.md",
+      "getStartedUrl": "https://matlock.dutchp2p.com/en/get-started",
+      "benchmarksUrl": "https://matlock.dutchp2p.com/en/docs#benchmarks",
+      "wasmAuditUrl": "https://matlock.dutchp2p.com/en/#wasm-instant-audit",
+      "humanNavigationTool": "matlock_help",
+      "applianceManualUrl": "https://matlock.dutchp2p.com/en/manual.md",
+      "zeroGitCommitBlocking": true,
+      "humanWorkstationPricingUrl": "https://matlock.dutchp2p.com/en/pricing",
+      "humanWorkstationPricingMdUrl": "https://matlock.dutchp2p.com/en/pricing.md"
+    }
+  }
+}

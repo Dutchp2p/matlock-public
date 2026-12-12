@@ -1,0 +1,38 @@
+# Matlock — NAVER Cloud SourceBuild Starter Template (`--lang=ko`)
+# Docs & Quickstart: https://matlock.dutchp2p.com/en/get-started#cli-quickstart · https://matlock.dutchp2p.com/en/docs
+# Zero customer source uploads. See https://matlock.dutchp2p.com/en/pricing.md for Workstation Pro keys.
+# Copy into `.sourcebuild/sourcebuild.yml` or import into NAVER Cloud SourceBuild commands.
+
+version: 1.0
+
+env:
+  variables:
+    MATLOCK_ORIGIN: "https://matlock.dutchp2p.com"
+    MATLOCK_LANG: "ko"
+
+phases:
+  pre_build:
+    commands:
+      - set -euo pipefail
+      - mkdir -p /tmp/matlock-bin
+      - curl -sSfL --max-time 60 "${MATLOCK_ORIGIN}/download/matlock-mcp-linux-x64" -o /tmp/matlock-bin/matlock-mcp-linux-x64
+      - curl -sSfL --max-time 30 "${MATLOCK_ORIGIN}/download/SHA256SUMS" -o /tmp/matlock-bin/SHA256SUMS
+      - (cd /tmp/matlock-bin && grep -E "^[0-9a-fA-F]{64} [ *]matlock-mcp-linux-x64$" SHA256SUMS | tr -d '\r' | sha256sum -c -)
+      - chmod 0755 /tmp/matlock-bin/matlock-mcp-linux-x64
+      - ln -sf /tmp/matlock-bin/matlock-mcp-linux-x64 /usr/local/bin/matlock-mcp
+  build:
+    commands:
+      - set -euo pipefail
+      - if [ "${MATLOCK_OFFLINE:-0}" != "1" ]; then matlock-mcp update --intel --json || true; fi
+      - BASE_REF="${SOURCEBUILD_TARGET_BRANCH:+origin/${SOURCEBUILD_TARGET_BRANCH}}"
+      - BASE_REF="${BASE_REF:-HEAD~1}"
+      - matlock-mcp diff . --base="${BASE_REF}" --format=junit --output=matlock-junit.xml --json || true
+      - matlock-mcp diff . --base="${BASE_REF}" --format=pr-card --lang="${MATLOCK_LANG}" --output=matlock-pr-card.md --json || true
+      - matlock-mcp scan . --format=sarif --output=matlock.sarif --json
+      - matlock-mcp check . --json
+
+artifacts:
+  files:
+    - matlock-junit.xml
+    - matlock-pr-card.md
+    - matlock.sarif

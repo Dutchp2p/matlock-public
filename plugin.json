@@ -1,0 +1,21 @@
+{
+  "name": "matlock",
+  "displayName": "Matlock DevTools",
+  "version": "1.0.0",
+  "description": "Matlock DevTools: 12 local/container AI agent & dev tools — sticky map, pre-CI/CD dry runs, protected tests & compliance; 89%–98% fewer tokens (0 uploads).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Dutch P2P",
+    "url": "https://matlock.dutchp2p.com"
+  },
+  "homepage": "https://matlock.dutchp2p.com/en/get-started",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dutchp2p/matlock-public.git"
+  },
+  "suggestedPrompts": [
+    "Inspect workspace scope with matlock_toc, then run matlock_run_scan (or changed_only: true on dirty files) and apply unlocked unique patch.search -> patch.replace blocks",
+    "Qualify my newly authored unit tests through Matlock 3-Gate Safeguard verification before push",
+    "Run cold-by-default matlock_verify(id: \"seq_matlock\") (matlock precommit / gate) with < 250-token pass output, 5-item matlock_verify(next: true | page: N) paging, and attach pr_verification_badge"
+  ]
+}

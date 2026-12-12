@@ -1,0 +1,45 @@
+Copyright (c) 2026 Dutch P2P. All rights reserved.
+
+MATLOCK — PROPRIETARY COMMERCIAL SOFTWARE NOTICE
+
+Matlock is proprietary commercial software authored and published by Matlock by
+Dutch P2P (State of Illinois, USA). It is NOT open source.
+
+Where documentation, schemas, CI templates, or benchmark scripts are published
+for verification and transparency, the Matlock application, compiled binaries,
+WebAssembly modules, and proprietary assets remain strictly proprietary and may
+not be copied, reverse engineered, decompiled, sublicensed, redistributed,
+hosted, or used to create derivative works without prior written authorization
+from Dutch P2P.
+
+Use of Matlock is governed by the complete legal agreements published at:
+
+    End User License Agreement  https://matlock.dutchp2p.com/en/eula     (EULA.md)
+    Terms of Sale               https://matlock.dutchp2p.com/en/terms    (TERMS_OF_SALE.md)
+    Privacy Policy              https://matlock.dutchp2p.com/en/privacy  (PRIVACY.md)
+    Security Policy             https://matlock.dutchp2p.com/en/security (SECURITY.md)
+    Current Pricing & Terms     https://matlock.dutchp2p.com/en/pricing
+
+Key notice (the full agreements above govern):
+
+1. Eligibility & Export Compliance: Users must be at least 16 years old and
+   compliant with applicable US and international export/sanctions laws
+   (EAR / OFAC).
+2. Licensing, Pricing & Term: Current pricing, billing currency, license term
+   length, workstation seat allowances, and device transfer terms are published
+   at https://matlock.dutchp2p.com/en/pricing and governed by TERMS_OF_SALE.md
+   and EULA.md. Autonomous headless access is documented at
+   https://matlock.dutchp2p.com/en/agents.
+3. Permissive Third-Party Runtime (0 GPL): Matlock links exclusively permissive
+   BSD-licensed Flutter and Dart runtime components with zero GPL, LGPL, or
+   AGPL copyleft dependencies.
+4. Warranty & Liability: Provided "AS IS" without warranty. Matlock evaluates
+   technical codebase and pipeline controls against MITRE CWE, CISA SSDF,
+   IEEE Std 1003.1 POSIX, automated Pre-CI gates, and AICPA SOC 2 Trust
+   Services Criteria technical controls only; it does not guarantee defect-free
+   software or provide CPA firm attestations or certifications. Excluded from
+   fail-safe high-risk systems; aggregate liability is capped per EULA.md.
+
+Contact:    dutch@dutchp2p.com
+Website:    https://matlock.dutchp2p.com
+Repository: https://github.com/Dutchp2p/matlock-public

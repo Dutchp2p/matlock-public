@@ -1,0 +1,31 @@
+{
+  "name": "matlock-marketplace",
+  "owner": {
+    "name": "Dutch P2P",
+    "url": "https://matlock.dutchp2p.com"
+  },
+  "metadata": {
+    "description": "Matlock DevTools: 12 local/container AI agent & dev tools — sticky map, pre-CI/CD dry runs, protected tests & compliance; 89%–98% fewer tokens (0 uploads).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "matlock",
+      "source": "./",
+      "description": "Matlock DevTools: 12 local/container AI agent & dev tools — sticky map, pre-CI/CD dry runs, protected tests & compliance; 89%–98% fewer tokens (0 uploads).",
+      "version": "1.0.0",
+      "category": "security",
+      "tags": [
+        "verification",
+        "ast",
+        "cwe",
+        "posix",
+        "ssdf",
+        "soc2",
+        "mcp"
+      ],
+      "homepage": "https://matlock.dutchp2p.com/en/agents",
+      "repository": "https://github.com/Dutchp2p/matlock-public"
+    }
+  ]
+}

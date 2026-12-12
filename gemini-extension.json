@@ -1,0 +1,16 @@
+{
+  "name": "matlock",
+  "version": "1.0.0",
+  "description": "Matlock DevTools: 12 local/container AI agent & dev tools — sticky map, pre-CI/CD dry runs, protected tests & compliance; 89%–98% fewer tokens (0 uploads).",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "matlock-mcp": {
+      "command": "matlock-mcp",
+      "args": [
+        "--stdio",
+        "--headless",
+        "--no-coverage"
+      ]
+    }
+  }
+}
