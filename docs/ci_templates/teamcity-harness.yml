@@ -1,0 +1,111 @@
+# Matlock — Enterprise, Cloud-Native & Sovereign Air-Gap CI Starter Recipes
+# Docs & Quickstart: https://matlock.dutchp2p.com/en/get-started#cli-quickstart · https://matlock.dutchp2p.com/en/docs
+# Covers: JetBrains TeamCity, Harness CI, Travis CI, Google Cloud Build, AWS CodeBuild,
+# Tekton / Argo Workflows, and Air-Gapped / Generic Local CI (`CI=true`, `MATLOCK_OFFLINE=1`).
+# Note: GitHub Actions is provided natively by the repository root `action.yml`.
+# Zero customer source uploads. See https://matlock.dutchp2p.com/agents.md and https://matlock.dutchp2p.com/en/pricing.md.
+
+# ---------------------------------------------------------------------------
+# 1. Harness CI (`.harness/matlock.yml`) — also directly adaptable to TeamCity & Travis CI
+# ---------------------------------------------------------------------------
+pipeline:
+  name: Matlock Local PR Guard
+  identifier: matlock_pr_guard
+  stages:
+    - stage:
+        name: Verify
+        identifier: verify
+        type: CI
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Matlock PR Guard, Scan & Safeguard Check
+                  identifier: matlock_verify
+                  spec:
+                    shell: Bash
+                    envVariables:
+                      MATLOCK_ORIGIN: https://matlock.dutchp2p.com
+                      MATLOCK_LANG: en
+                    command: |
+                      set -euo pipefail
+                      TMP_DIR="$(mktemp -d)"
+                      trap 'rm -rf "$TMP_DIR"' EXIT
+                      curl -sSfL --max-time 60 "${MATLOCK_ORIGIN}/download/matlock-mcp-linux-x64" -o "${TMP_DIR}/matlock-mcp-linux-x64"
+                      curl -sSfL --max-time 30 "${MATLOCK_ORIGIN}/download/SHA256SUMS" -o "${TMP_DIR}/SHA256SUMS"
+                      (cd "${TMP_DIR}" && grep -E "^[0-9a-fA-F]{64} [ *]matlock-mcp-linux-x64$" SHA256SUMS | tr -d '\r' | sha256sum -c -)
+                      chmod 0755 "${TMP_DIR}/matlock-mcp-linux-x64"
+                      BIN="${TMP_DIR}/matlock-mcp-linux-x64"
+                      if [ "${MATLOCK_OFFLINE:-0}" != "1" ]; then "${BIN}" update --intel --json || true; fi
+                      BASE_REF="${HARNESS_PR_TARGET_BRANCH:+origin/${HARNESS_PR_TARGET_BRANCH}}"
+                      BASE_REF="${BASE_REF:-HEAD~1}"
+                      "${BIN}" diff . --base="${BASE_REF}" --format=junit --output=matlock-junit.xml --json || true
+                      "${BIN}" diff . --base="${BASE_REF}" --format=pr-card --lang="${MATLOCK_LANG}" --output=matlock-pr-card.md --json || true
+                      "${BIN}" scan . --format=sarif --output=matlock.sarif --json
+                      "${BIN}" check . --json
+
+# ---------------------------------------------------------------------------
+# 2. JetBrains TeamCity (`.teamcity/settings.kts` Command Line build step)
+#    Run the same verified pull + `matlock-mcp diff . --base=origin/main --format=junit --output=matlock-junit.xml --json`
+#    and add the XML Report Processing build feature for `matlock-junit.xml` (Ant JUnit).
+#
+# 3. Travis CI (`.travis.yml`)
+#    language: minimal
+#    script:
+#      - curl -sSfL --max-time 60 https://matlock.dutchp2p.com/download/matlock-mcp-linux-x64 -o /tmp/matlock-mcp-linux-x64
+#      - curl -sSfL --max-time 30 https://matlock.dutchp2p.com/download/SHA256SUMS -o /tmp/SHA256SUMS
+#      - (cd /tmp && grep -E "^[0-9a-fA-F]{64} [ *]matlock-mcp-linux-x64$" SHA256SUMS | tr -d '\r' | sha256sum -c -)
+#      - chmod 0755 /tmp/matlock-mcp-linux-x64
+#      - /tmp/matlock-mcp-linux-x64 diff . --base=HEAD~1 --format=pr-card --output=matlock-pr-card.md --json || true
+#      - /tmp/matlock-mcp-linux-x64 scan . --format=sarif --output=matlock.sarif --json
+#      - /tmp/matlock-mcp-linux-x64 check . --json
+#
+# 4. Google Cloud Build (`cloudbuild.yaml`)
+#    steps:
+#      - name: debian:12.15-slim
+#        entrypoint: bash
+#        args:
+#          - -euo
+#          - pipefail
+#          - -c
+#          - |
+#            apt-get update -qq && apt-get install -y --no-install-recommends ca-certificates curl git >/dev/null
+#            curl -sSfL --max-time 60 https://matlock.dutchp2p.com/download/matlock-mcp-linux-x64 -o /tmp/matlock-mcp-linux-x64
+#            curl -sSfL --max-time 30 https://matlock.dutchp2p.com/download/SHA256SUMS -o /tmp/SHA256SUMS
+#            (cd /tmp && grep -E "^[0-9a-fA-F]{64} [ *]matlock-mcp-linux-x64$" SHA256SUMS | tr -d '\r' | sha256sum -c -)
+#            chmod 0755 /tmp/matlock-mcp-linux-x64
+#            /tmp/matlock-mcp-linux-x64 update --intel --json || true
+#            /tmp/matlock-mcp-linux-x64 diff . --base=HEAD~1 --format=json --output=matlock-diff.json --json || true
+#            /tmp/matlock-mcp-linux-x64 scan . --format=sarif --output=matlock.sarif --json
+#            /tmp/matlock-mcp-linux-x64 check . --json
+#
+# 5. AWS CodeBuild (`buildspec.yml`)
+#    version: 0.2
+#    phases:
+#      build:
+#        commands:
+#          - BASE_REF="${CODEBUILD_WEBHOOK_BASE_REF#refs/heads/}"
+#          - matlock-mcp update --intel --json || true
+#          - matlock-mcp diff . --base="${BASE_REF:-HEAD~1}" --format=junit --output=matlock-junit.xml --json || true
+#          - matlock-mcp scan . --format=sarif --output=matlock.sarif --json
+#          - matlock-mcp check . --json
+#    reports:
+#      matlock_junit:
+#        files: [matlock-junit.xml]
+#        file-format: JUNITXML
+#
+# 6. Tekton / Argo Workflows (`tekton/matlock-task.yaml` or `.argo/matlock-workflow.yaml`)
+#    Mount your workspace and run the pre-verified `matlock-mcp` binary inside a non-root container:
+#      matlock-mcp diff /workspace/source --base=origin/main --format=sarif --output=/workspace/matlock.sarif --json
+#      matlock-mcp scan /workspace/source --format=sarif --output=/workspace/matlock-scan.sarif --json
+#      matlock-mcp check /workspace/source --json
+#
+# 7. Sovereign Air-Gapped / Generic Local CI (`CI=true`, `MATLOCK_OFFLINE=1`)
+#    Pre-stage the SHA-256 verified `matlock-mcp` binary and Ed25519-signed `intel_pack.v1.json.gz` internally:
+#      export CI=true MATLOCK_OFFLINE=1
+#      matlock-mcp update --intel --intel-file=/opt/mirror/intel_pack.v1.json.gz --json
+#      matlock-mcp diff . --base=origin/main --format=pr-card --lang=en --output=matlock-pr-card.md --json
+#      matlock-mcp diff . --base=origin/main --format=junit --output=matlock-junit.xml --json
+#      matlock-mcp scan . --format=sarif --output=matlock.sarif --json
+#      matlock-mcp check . --json

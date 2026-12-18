@@ -1,0 +1,39 @@
+# Smithery MCP Launcher Configuration for Matlock (`com.dutchp2p.matlock/matlock-mcp`)
+# Copyright (c) 2026 Dutch P2P. All rights reserved.
+# Matlock DevTools — 12 local AI agent & dev tools: sticky map, pre-CI/CD dry runs, protected tests & compliance — 89%–98% fewer tokens (0 uploads).
+# Docs & Setup: https://matlock.dutchp2p.com/en/get-started#connect-dispatch · https://matlock.dutchp2p.com/en/docs
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      matlockLicenseKey:
+        type: string
+        title: Matlock Workstation Pro License Key
+        description: Optional 24-character Base62 Workstation Pro key (MATLOCK_LICENSE_KEY) for unlimited local & headless MCP runs (see https://matlock.dutchp2p.com/en/pricing).
+      matlockGasKey:
+        type: string
+        title: Matlock Headless Gas Key
+        description: Optional MLK_GAS_* pay-per-run key (MATLOCK_GAS_KEY) for headless MCP & ephemeral cloud sandboxes (see https://matlock.dutchp2p.com/.well-known/auth.md).
+      matlockAgentId:
+        type: string
+        title: Swarm Agent ID
+        description: Optional worker identifier (MATLOCK_AGENT_ID) isolating parallel swarm scan cursors.
+      matlockStateDir:
+        type: string
+        title: State Directory Override
+        description: Optional directory override (MATLOCK_STATE_DIR) for headless Matlock seals and config.
+  commandFunction: |-
+    (config) => {
+      const env = {};
+      if (config.matlockLicenseKey) env.MATLOCK_LICENSE_KEY = String(config.matlockLicenseKey);
+      if (config.matlockGasKey) env.MATLOCK_GAS_KEY = String(config.matlockGasKey);
+      if (config.matlockAgentId) env.MATLOCK_AGENT_ID = String(config.matlockAgentId);
+      if (config.matlockStateDir) env.MATLOCK_STATE_DIR = String(config.matlockStateDir);
+      return {
+        command: 'npx',
+        args: ['-y', '@dutchp2p/matlock-mcp@1.0.0', '--stdio', '--headless', '--no-coverage'],
+        env,
+      };
+    }

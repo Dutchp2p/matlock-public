@@ -1,0 +1,36 @@
+# Matlock — Buildkite Starter Template (with `buildkite-agent annotate`)
+# Docs & Quickstart: https://matlock.dutchp2p.com/en/get-started#cli-quickstart · https://matlock.dutchp2p.com/en/docs
+# Zero customer source uploads. Free local checks emit count/SHA proofs;
+# Pro/M2M keys (https://matlock.dutchp2p.com/en/pricing.md) unlock full coordinates.
+# Copy into `.buildkite/pipeline.yml`.
+
+steps:
+  - label: "Matlock Local PR Guard & Safeguard Verify"
+    key: "matlock-pr-guard"
+    timeout_in_minutes: 15
+    env:
+      MATLOCK_ORIGIN: "https://matlock.dutchp2p.com"
+      MATLOCK_LANG: "en"
+    command: |
+      set -euo pipefail
+      TMP_DIR="$(mktemp -d)"
+      trap 'rm -rf "$TMP_DIR"' EXIT
+      curl -sSfL --max-time 60 "${MATLOCK_ORIGIN}/download/matlock-mcp-linux-x64" -o "${TMP_DIR}/matlock-mcp-linux-x64"
+      curl -sSfL --max-time 30 "${MATLOCK_ORIGIN}/download/SHA256SUMS" -o "${TMP_DIR}/SHA256SUMS"
+      (cd "${TMP_DIR}" && grep -E "^[0-9a-fA-F]{64} [ *]matlock-mcp-linux-x64$" SHA256SUMS | tr -d '\r' | sha256sum -c -)
+      chmod 0755 "${TMP_DIR}/matlock-mcp-linux-x64"
+      BIN="${TMP_DIR}/matlock-mcp-linux-x64"
+      if [ "${MATLOCK_OFFLINE:-0}" != "1" ]; then "${BIN}" update --intel --json || true; fi
+      BASE_REF="${BUILDKITE_PULL_REQUEST_BASE_BRANCH:+origin/${BUILDKITE_PULL_REQUEST_BASE_BRANCH}}"
+      BASE_REF="${BASE_REF:-HEAD~1}"
+      "${BIN}" diff . --base="${BASE_REF}" --format=pr-card --lang="${MATLOCK_LANG}" --output=matlock-pr-card.md --json || true
+      "${BIN}" diff . --base="${BASE_REF}" --format=junit --output=matlock-junit.xml --json || true
+      if command -v buildkite-agent >/dev/null 2>&1 && [ -s matlock-pr-card.md ]; then
+        buildkite-agent annotate --context "matlock-pr-guard" --style "info" < matlock-pr-card.md || true
+      fi
+      "${BIN}" scan . --format=sarif --output=matlock.sarif --json
+      "${BIN}" check . --json
+    artifact_paths:
+      - "matlock-pr-card.md"
+      - "matlock-junit.xml"
+      - "matlock.sarif"

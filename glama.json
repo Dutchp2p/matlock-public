@@ -1,0 +1,21 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/connector.json",
+  "maintainers": [
+    "Dutchp2p"
+  ],
+  "name": "matlock-mcp",
+  "description": "Matlock DevTools: 12 local/container AI agent & dev tools — sticky map, pre-CI/CD dry runs, protected tests & compliance; 89%–98% fewer tokens (0 uploads).",
+  "homepage": "https://matlock.dutchp2p.com/en/agents",
+  "repository": "https://github.com/Dutchp2p/matlock-public",
+  "license": "Documentation MIT (LICENSE); binary governed by EULA.md",
+  "mcpRegistryId": "com.dutchp2p.matlock/matlock-mcp",
+  "skills": [
+    "skills/matlock-verify/SKILL.md"
+  ],
+  "command": "matlock-mcp",
+  "args": [
+    "--stdio",
+    "--headless",
+    "--no-coverage"
+  ]
+}

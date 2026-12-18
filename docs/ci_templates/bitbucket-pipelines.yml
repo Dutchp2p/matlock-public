@@ -1,0 +1,46 @@
+# Matlock — Bitbucket Pipelines Starter Template (Cloud & Data Center)
+# Docs & Quickstart: https://matlock.dutchp2p.com/en/get-started#cli-quickstart · https://matlock.dutchp2p.com/en/docs
+# Zero customer source uploads. See https://matlock.dutchp2p.com/agents.md for headless key options.
+# Copy into `bitbucket-pipelines.yml`.
+
+image: debian:12.15-slim
+
+definitions:
+  steps:
+    - step: &matlock-verify
+        name: Matlock Local PR Guard & Safeguard Verify
+        script:
+          - set -euo pipefail
+          - apt-get update -qq && apt-get install -y --no-install-recommends ca-certificates curl git >/dev/null
+          - ORIGIN="${MATLOCK_ORIGIN:-https://matlock.dutchp2p.com}"
+          - mkdir -p /tmp/matlock-bin
+          - curl -sSfL --max-time 60 "${ORIGIN}/download/matlock-mcp-linux-x64" -o /tmp/matlock-bin/matlock-mcp-linux-x64
+          - curl -sSfL --max-time 30 "${ORIGIN}/download/SHA256SUMS" -o /tmp/matlock-bin/SHA256SUMS
+          - (cd /tmp/matlock-bin && grep -E "^[0-9a-fA-F]{64} [ *]matlock-mcp-linux-x64$" SHA256SUMS | tr -d '\r' | sha256sum -c -)
+          - chmod 0755 /tmp/matlock-bin/matlock-mcp-linux-x64
+          - ln -sf /tmp/matlock-bin/matlock-mcp-linux-x64 /usr/local/bin/matlock-mcp
+          - if [ "${MATLOCK_OFFLINE:-0}" != "1" ]; then matlock-mcp update --intel --json || true; fi
+          - BASE_REF="${BITBUCKET_PR_DESTINATION_BRANCH:+origin/${BITBUCKET_PR_DESTINATION_BRANCH}}"
+          - BASE_REF="${BASE_REF:-HEAD~1}"
+          - matlock-mcp diff . --base="${BASE_REF}" --format=bitbucket --output=matlock-bitbucket-insights.json --json || true
+          - |
+            COMMENT_ARGS=()
+            # For Bitbucket Data Center, set BITBUCKET_API_URL alongside BITBUCKET_TOKEN.
+            if [ -n "${BITBUCKET_TOKEN:-}" ] && [ -n "${BITBUCKET_PR_ID:-}" ] && [ "${MATLOCK_OFFLINE:-0}" != "1" ]; then
+              COMMENT_ARGS=(--post-pr-comment)
+            fi
+            matlock-mcp diff . --base="${BASE_REF}" --format=pr-card --lang=en --output=matlock-pr-card.md "${COMMENT_ARGS[@]}" --json || true
+          - matlock-mcp scan . --format=sarif --output=matlock.sarif --json
+          - matlock-mcp check . --json
+        artifacts:
+          - matlock-bitbucket-insights.json
+          - matlock-pr-card.md
+          - matlock.sarif
+
+pipelines:
+  pull-requests:
+    '**':
+      - step: *matlock-verify
+  branches:
+    main:
+      - step: *matlock-verify

@@ -1,0 +1,239 @@
+name: 'Matlock DevTools — Agent & Developer Tools'
+description: '12 local AI agent & dev tools: sticky map, pre-CI dry runs, protected tests & compliance — 89%–98% fewer tokens (0 uploads).'
+author: 'Dutch P2P'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  target-path:
+    description: 'Workspace directory to verify across 15+ polyglot language and CI ecosystems'
+    default: '.'
+  target:
+    description: 'Optional alias for target-path'
+    default: ''
+  mode:
+    description: 'Verification mode: scan-and-check, scan, or check'
+    default: 'scan-and-check'
+  license-key:
+    description: 'Optional Unlimited Workstation Pro 24-char key (see https://matlock.dutchp2p.com/en/pricing.md) or MATLOCK-V2 cert'
+    default: ''
+  gas-key:
+    description: 'Optional unbound MATLOCK_GAS_KEY (MLK_GAS_...) for metered headless CI SARIF/JSON annotations (see https://matlock.dutchp2p.com/agents.md)'
+    default: ''
+  sarif-file:
+    description: 'Optional output path for OASIS SARIF 2.1.0 report via matlock-mcp scan --format=sarif (unprovisioned: CWE/count proofs with locations: []; Pro MATLOCK_LICENSE_KEY or active MATLOCK_GAS_KEY: full file:line:col annotations for github/codeql-action/upload-sarif)'
+    default: ''
+  download-origin:
+    description: 'Verified Matlock release origin'
+    default: 'https://matlock.dutchp2p.com'
+  diff-base:
+    description: 'Optional Git base ref (e.g. main, HEAD~1) for matlock-mcp profile --diff-base=<ref> and PR diff guard'
+    default: ''
+  pr-comment:
+    description: 'Optional sticky PR Review Card posting via GITHUB_TOKEN (true/false; auto-skips cleanly on read-only fork PRs with standard pull_request permissions)'
+    default: 'false'
+  intel-pack:
+    description: 'Living intelligence pack mode: auto, offline, or path to a local signed .json.gz pack'
+    default: 'auto'
+  report-format:
+    description: 'Optional PR/CI report format: sarif, pr-card, gitlab, bitbucket, azure, junit, or json'
+    default: 'sarif'
+  lang:
+    description: 'Localized PR Review Card language (en, es, pt, fr, de, zh, ar, ja, ko)'
+    default: 'en'
+outputs:
+  score:
+    description: 'Matlock Resolution Progress (0.0 to 100.0)'
+    value: ${{ steps.matlock_verify.outputs.score }}
+  grade:
+    description: 'Modularity standard evaluated'
+    value: ${{ steps.matlock_verify.outputs.grade }}
+  findings:
+    description: 'Total findings detected during scan'
+    value: ${{ steps.matlock_verify.outputs.findings }}
+  seal-status:
+    description: 'Safeguard seal verification status'
+    value: ${{ steps.matlock_verify.outputs.seal_status }}
+  sarif-file:
+    description: 'OASIS SARIF 2.1.0 file path when sarif-file input is configured (valid SARIF emitted on exit 0 or 1 for both Free and Pro runs)'
+    value: ${{ steps.matlock_verify.outputs.sarif_file }}
+  compliance-ready:
+    description: 'Combined technical compliance readiness pre-check result (true/false)'
+    value: ${{ steps.matlock_verify.outputs.compliance_ready }}
+  advisories-prod:
+    description: 'Production-reachable dependency advisory count matched locally'
+    value: ${{ steps.matlock_verify.outputs.advisories_prod }}
+  advisories-dev:
+    description: 'Dev-tooling dependency advisory count matched locally'
+    value: ${{ steps.matlock_verify.outputs.advisories_dev }}
+  eol-warnings:
+    description: 'Runtime, SDK, base-image, or CI runner EOL warnings detected locally'
+    value: ${{ steps.matlock_verify.outputs.eol_warnings }}
+  pr-risks:
+    description: 'PR guard risks (assertion downgrades, supply-chain delta, breaking contracts)'
+    value: ${{ steps.matlock_verify.outputs.pr_risks }}
+  untested-pr-hops:
+    description: 'Modified production flow hops without coupled sealed witness tests'
+    value: ${{ steps.matlock_verify.outputs.untested_pr_hops }}
+  pr-card-file:
+    description: 'Generated localized PR Review Card Markdown file path'
+    value: ${{ steps.matlock_verify.outputs.pr_card_file }}
+  exit-code:
+    description: 'Combined verification exit code (0 when passed)'
+    value: ${{ steps.matlock_verify.outputs.exit_code }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Verify SHA-256 and execute Matlock Pre-CI and Safeguard checks
+      id: matlock_verify
+      shell: bash
+      env:
+        INPUT_TARGET: ${{ inputs.target-path }}
+        INPUT_TARGET_ALIAS: ${{ inputs.target }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_ORIGIN: ${{ inputs.download-origin }}
+        INPUT_DIFF_BASE: ${{ inputs.diff-base }}
+        INPUT_PR_COMMENT: ${{ inputs.pr-comment }}
+        INPUT_INTEL_PACK: ${{ inputs.intel-pack }}
+        INPUT_REPORT_FORMAT: ${{ inputs.report-format }}
+        INPUT_LANG: ${{ inputs.lang }}
+        MATLOCK_LICENSE_KEY: ${{ inputs.license-key }}
+        INPUT_GAS_KEY: ${{ inputs.gas-key }}
+        MATLOCK_RUNNER_OS: ${{ runner.os }}
+        RUNNER_ARCH_VAL: ${{ runner.arch }}
+      run: |
+        set -euo pipefail
+        TARGET_DIR="${INPUT_TARGET_ALIAS:-${INPUT_TARGET:-.}}"
+        MODE_VAL="${INPUT_MODE:-scan-and-check}"; LANG_VAL="${INPUT_LANG:-en}"; FMT_VAL="${INPUT_REPORT_FORMAT:-sarif}"; INTEL_VAL="${INPUT_INTEL_PACK:-auto}"
+        case "${MODE_VAL}" in scan-and-check|scan|check) ;; *) echo "Error: Unsupported mode '${MODE_VAL}'." >&2; exit 1 ;; esac
+        case "${LANG_VAL}" in en|es|pt|fr|de|zh|ar|ja|ko) ;; *) LANG_VAL="en" ;; esac
+        case "${FMT_VAL}" in sarif|pr-card|gitlab|bitbucket|azure|junit|json) ;; *) FMT_VAL="sarif" ;; esac
+        TMP_DIR="$(mktemp -d)"; trap 'rm -rf "$TMP_DIR"' EXIT
+        case "${MATLOCK_RUNNER_OS}:${RUNNER_ARCH_VAL}" in
+          Windows:X64) BIN_NAME="matlock-mcp-windows-x64.exe" ;;
+          Linux:X64) BIN_NAME="matlock-mcp-linux-x64" ;;
+          Linux:ARM64) BIN_NAME="matlock-mcp-linux-arm64" ;;
+          macOS:*)
+            if [ "${RUNNER_ARCH_VAL}" != "ARM64" ] && [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || /usr/sbin/sysctl -n sysctl.proc_translated 2>/dev/null || echo 0)" != "1" ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null || /usr/sbin/sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" != "1" ]; then
+              echo "Error: macOS CI runner requires Apple Silicon arm64 (got ${RUNNER_ARCH_VAL})." >&2; exit 1
+            fi
+            BIN_NAME="matlock-mcp-macos-arm64" ;;
+          *) echo "Error: Unsupported CI runner '${MATLOCK_RUNNER_OS}' (${RUNNER_ARCH_VAL})." >&2; exit 1 ;;
+        esac
+        BIN_PATH="${TMP_DIR}/${BIN_NAME}"
+        if [[ ! "${INPUT_ORIGIN}" =~ ^https://[^[:space:]]+$ ]]; then echo "Error: download-origin must be a valid https:// URL." >&2; exit 1; fi
+        curl --proto '=https' --tlsv1.2 -sSfL --max-time 60 "${INPUT_ORIGIN}/download/${BIN_NAME}" -o "${BIN_PATH}"
+        curl --proto '=https' --tlsv1.2 -sSfL --max-time 30 "${INPUT_ORIGIN}/download/SHA256SUMS" -o "${TMP_DIR}/SHA256SUMS"
+        (cd "${TMP_DIR}" && grep -E "^[0-9a-fA-F]{64} [ *]${BIN_NAME}$" SHA256SUMS | tr -d '\r' | (sha256sum -c - 2>/dev/null || shasum -a 256 -c -))
+        chmod 0755 "${BIN_PATH}"
+        if [ -n "${INPUT_GAS_KEY:-}" ]; then export MATLOCK_GAS_KEY="${INPUT_GAS_KEY}"; fi
+        if [ -n "${MATLOCK_LICENSE_KEY:-}" ]; then
+          if printf '%s' "${MATLOCK_LICENSE_KEY}" | grep -Eq '^MATLOCK-V2\.'; then
+            KEY_HOME="${HOME:-${USERPROFILE:-${TMP_DIR}}}"
+            (umask 077 && mkdir -p "${KEY_HOME}/.matlock" && printf '%s' "${MATLOCK_LICENSE_KEY}" > "${KEY_HOME}/.matlock/license.key")
+          else
+            "${BIN_PATH}" activate "${MATLOCK_LICENSE_KEY}" --json > "${TMP_DIR}/activate.json"
+          fi
+        fi
+        if [ "${INTEL_VAL}" = "offline" ]; then export MATLOCK_OFFLINE=1
+        elif [ "${INTEL_VAL}" != "auto" ] && [ -n "${INTEL_VAL}" ]; then "${BIN_PATH}" update --intel --intel-file="${INTEL_VAL}" --json > "${TMP_DIR}/intel.json" 2>/dev/null || true
+        elif [ "${MATLOCK_OFFLINE:-0}" != "1" ]; then "${BIN_PATH}" update --intel --json > "${TMP_DIR}/intel.json" 2>/dev/null || true
+        fi
+        EFF_BASE="${INPUT_DIFF_BASE:-}"
+        if [ -z "${EFF_BASE}" ] && [ -n "${GITHUB_BASE_REF:-}" ]; then
+          if git -C "${TARGET_DIR}" rev-parse --verify --quiet "origin/${GITHUB_BASE_REF}" >/dev/null 2>&1; then EFF_BASE="origin/${GITHUB_BASE_REF}"
+          elif git -C "${TARGET_DIR}" rev-parse --verify --quiet "${GITHUB_BASE_REF}" >/dev/null 2>&1; then EFF_BASE="${GITHUB_BASE_REF}"
+          elif git -C "${TARGET_DIR}" rev-parse --verify --quiet "HEAD~1" >/dev/null 2>&1; then EFF_BASE="HEAD~1"
+          else EFF_BASE="${GITHUB_BASE_REF}"
+          fi
+        fi
+        SARIF_OUT=""; PROF_EXIT=0; DIFF_EXIT=0; SCAN_RAW_EXIT=0; CHECK_EXIT=0; PR_CARD_OUT=""
+        if [ -n "${INPUT_DIFF_BASE:-}" ]; then
+          set +e; "${BIN_PATH}" profile "${TARGET_DIR}" --diff-base="${INPUT_DIFF_BASE}" --json > "${TMP_DIR}/profile.json"; PROF_EXIT=$?; set -e
+          cat "${TMP_DIR}/profile.json"
+        else
+          set +e; "${BIN_PATH}" profile "${TARGET_DIR}" --json > "${TMP_DIR}/profile.json" 2>/dev/null; set -e
+        fi
+        IS_FORK_PR="$(node -e 'const fs=require("fs"),p=process.env.GITHUB_EVENT_PATH||"";try{if(p&&fs.existsSync(p)){const e=JSON.parse(fs.readFileSync(p,"utf8")),h=e&&e.pull_request&&e.pull_request.head&&e.pull_request.head.repo&&e.pull_request.head.repo.full_name,b=e&&e.pull_request&&e.pull_request.base&&e.pull_request.base.repo&&e.pull_request.base.repo.full_name;if(h&&b&&String(h).toLowerCase()!==String(b).toLowerCase()){process.stdout.write("true");process.exit(0);}}}catch(err){console.error("Matlock event warning:",err&&err.message?err.message:String(err));}process.stdout.write("false");')"
+        BASE_ARGS=(); if [[ -n "${EFF_BASE}" ]]; then BASE_ARGS=("--base=${EFF_BASE}"); fi
+        DIFF_ARGS=(--format=pr-card "--lang=${LANG_VAL}" "--output=${TMP_DIR}/matlock-pr-card.md" --json "${BASE_ARGS[@]}")
+        if [ "${INPUT_PR_COMMENT:-false}" = "true" ]; then
+          if [ "${IS_FORK_PR}" = "true" ] && [ -z "${MATLOCK_PR_COMMENT_TOKEN:-}" ]; then echo "Matlock PR comment auto-skipped on read-only fork PR." >&2
+          elif [ "${MATLOCK_OFFLINE:-0}" != "1" ] && [ -n "${GITHUB_TOKEN:-${MATLOCK_PR_COMMENT_TOKEN:-}}" ]; then DIFF_ARGS+=(--post-pr-comment)
+          fi
+        fi
+        set +e; "${BIN_PATH}" diff "${TARGET_DIR}" "${DIFF_ARGS[@]}" > "${TMP_DIR}/diff.json" 2>/dev/null; DIFF_EXIT=$?; set -e
+        if [ "${FMT_VAL}" != "sarif" ] && [ "${FMT_VAL}" != "pr-card" ]; then
+          set +e; "${BIN_PATH}" diff "${TARGET_DIR}" "${BASE_ARGS[@]}" --format="${FMT_VAL}" --lang="${LANG_VAL}" --output="${RUNNER_TEMP:-${TMP_DIR}}/matlock-pr-report.${FMT_VAL}" >/dev/null 2>&1; set -e
+        fi
+        if [ -s "${TMP_DIR}/matlock-pr-card.md" ]; then
+          CARD_DEST="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/matlock-pr-card.md"
+          cp -f "${TMP_DIR}/matlock-pr-card.md" "${CARD_DEST}" && PR_CARD_OUT="${CARD_DEST}"
+        fi
+        if [ "${MODE_VAL}" = "scan-and-check" ] || [ "${MODE_VAL}" = "scan" ]; then
+          SARIF_ARGS=(); if [ -n "${INPUT_SARIF_FILE:-}" ]; then SARIF_ARGS=(--output="${TMP_DIR}/matlock.sarif"); fi
+          set +e; "${BIN_PATH}" scan "${TARGET_DIR}" --pre-ci --json "${SARIF_ARGS[@]}" > "${TMP_DIR}/scan.json"; SCAN_RAW_EXIT=$?; set -e
+          cat "${TMP_DIR}/scan.json"
+          if [ -n "${INPUT_SARIF_FILE:-}" ] && [ -s "${TMP_DIR}/matlock.sarif" ]; then
+            mkdir -p "$(dirname "${INPUT_SARIF_FILE}")"; mv -f "${TMP_DIR}/matlock.sarif" "${INPUT_SARIF_FILE}"; SARIF_OUT="${INPUT_SARIF_FILE}"
+          fi
+        fi
+        if [ "${MODE_VAL}" = "scan-and-check" ] || [ "${MODE_VAL}" = "check" ]; then
+          set +e; "${BIN_PATH}" check "${TARGET_DIR}" --json > "${TMP_DIR}/check.json"; CHECK_EXIT=$?; set -e
+          cat "${TMP_DIR}/check.json"
+        fi
+        node -e '
+          const fs = require("fs"), [pp, sp, cp, dp, rawEx, mdP, outP] = process.argv.slice(1);
+          const rd = (p, lbl) => { try { if (fs.existsSync(p)) { const t = fs.readFileSync(p, "utf8").trim(); if (t) return JSON.parse(t); } } catch (e) { console.error("Matlock " + lbl + " warning:", e && e.message ? e.message : String(e)); } return {}; };
+          const P = [["eu_cra","EU Cyber Resilience Act (Regulation (EU) 2024/2847)","https://eur-lex.europa.eu/eli/reg/2024/2847/oj"],["google_play","Google Play Target API & 16 KB ELF Policy","https://developer.android.com/google/play/requirements/target-sdk"],["apple_app_store","Apple App Store Connect SDK & Privacy Policy","https://developer.apple.com/documentation/bundleresources/privacy-manifest-files"],["microsoft_store","Microsoft Store MSIX & Signing Policy","https://learn.microsoft.com/en-us/legal/windows/submissions/microsoft-store-policies"],["privacy_a11y","Privacy (GDPR/ePrivacy) & Accessibility (EAA / WCAG 2.1 AA)","https://eur-lex.europa.eu/eli/reg/2016/679/oj"]];
+          const prof = rd(pp, "profile"), s = rd(sp, "scan"), c = rd(cp, "check"), d = rd(dp, "diff");
+          const cr = (prof.compliance_readiness && typeof prof.compliance_readiness === "object") ? prof.compliance_readiness : null;
+          const rows = ["#### Technical Compliance Readiness Summary\n", "| Pack | Applicable | Status | Blockers | Missing Artifacts | Regulation |", "| :--- | :--- | :--- | :--- | :--- | :--- |"];
+          for (const [id, title, url] of P) {
+            const p = (cr && cr[id] && typeof cr[id] === "object") ? cr[id] : {}, app = p.applicable === true;
+            const miss = Array.isArray(p.missing_artifacts) ? p.missing_artifacts.map((m) => String(m).replace(/[|`\r\n]+/g, " ").trim()).filter(Boolean) : [];
+            rows.push(`| ${title} | ${app ? "Yes" : "No"} | \`${!app ? "N/A" : String(p.status || "FAIL")}\` | ${Number(p.violation_count || 0)} | ${miss.length ? miss.join("; ") : "None"} | [Spec](${url}) |`);
+          }
+          rows.push(`\n> ${(cr && cr.scope_note) ? String(cr.scope_note) : "Technical readiness pre-check only — not formal regulatory certification or third-party accreditation."}\n`);
+          fs.writeFileSync(mdP, rows.join("\n"), "utf8");
+          const compReady = (cr && cr.overall_ready === true) ? "true" : "false";
+          const rawScore = s.resolution_progress ?? s.scoreFormatted ?? s.health_score ?? s.score;
+          const score = rawScore !== undefined && rawScore !== null && !Number.isNaN(Number(rawScore)) ? Number(rawScore).toFixed(1) : "N/A";
+          const grade = String(s.modularityStandard || s.grade || "Grade C").replace(/[\r\n\t]+/g, " ").trim() || "Grade C";
+          const findings = Number(s.totalViolations ?? s.total_violations ?? s.total_issues ?? s.findings_detected ?? 0) || 0;
+          const crit = Number((s.metrics && s.metrics.critical) ?? (s.severity_counts && s.severity_counts.critical) ?? s.critical_count ?? 0) || 0;
+          const maj = Number((s.metrics && s.metrics.major) ?? (s.severity_counts && s.severity_counts.major) ?? s.major_count ?? 0) || 0;
+          const rEx = Number(rawEx) || 0, effScan = (rEx === 77 && Number(s.status) === 402) ? ((crit + maj) > 0 ? 1 : 0) : rEx;
+          const st = String(c.status || (fs.existsSync(cp) ? "UNKNOWN" : "SKIPPED")).replace(/[\r\n\t]+/g, " ").trim() || "SKIPPED";
+          const cs = String(c.class_a_core_seal || "LOCKED_IN_BINARY").replace(/[\r\n\t]+/g, " ").trim() || "LOCKED_IN_BINARY";
+          const qf = Number(c.class_b_qualified_files ?? 0) || 0;
+          const ia = (d.intel && d.intel.advisories) || d.advisory_reachability || {}, cts = d.counts || {};
+          const advP = Number(d.advisories_prod ?? ia.prod_reachable ?? 0) || 0, advD = Number(d.advisories_dev ?? ia.dev_only ?? 0) || 0;
+          const eolW = Number(d.eol_warnings ?? cts.eol ?? (d.intel && d.intel.eol && d.intel.eol.total) ?? 0) || 0;
+          const prR = Number(d.pr_risks ?? (Number(cts.assertion_downgrades || 0) + Number(cts.supply_chain_risks || 0) + Number(cts.breaking_contracts || 0))) || 0;
+          const uHops = Number(d.untested_pr_hops_count ?? cts.untested_pr_hops ?? (Array.isArray(d.untested_pr_hops) ? d.untested_pr_hops.length : d.untested_pr_hops) ?? 0) || 0;
+          fs.writeFileSync(outP, [score, grade, findings, effScan, st, cs, qf, compReady, advP, advD, eolW, prR, uHops].join("\t") + "\n", "utf8");
+        ' "${TMP_DIR}/profile.json" "${TMP_DIR}/scan.json" "${TMP_DIR}/check.json" "${TMP_DIR}/diff.json" "${SCAN_RAW_EXIT}" "${TMP_DIR}/compliance_summary.md" "${TMP_DIR}/all_meta.tsv"
+        IFS=$'\t' read -r SCORE GRADE FINDINGS SCAN_EXIT SEAL_STATUS CORE_SEAL QUAL_FILES COMPLIANCE_READY ADV_PROD ADV_DEV EOL_WARN PR_RISKS UNTESTED_HOPS < "${TMP_DIR}/all_meta.tsv"
+        if [ "${PROF_EXIT}" -ne 0 ] && [ "${PROF_EXIT}" -ne 77 ] && [ "${SCAN_EXIT}" -eq 0 ]; then SCAN_EXIT="${PROF_EXIT}"; fi
+        FINAL_EXIT=0
+        if [ "${SCAN_EXIT}" -ne 0 ]; then FINAL_EXIT="${SCAN_EXIT}"; elif [ "${CHECK_EXIT}" -ne 0 ]; then FINAL_EXIT="${CHECK_EXIT}"; elif [ "${DIFF_EXIT}" -ne 0 ] && [ "${DIFF_EXIT}" -ne 77 ]; then FINAL_EXIT="${DIFF_EXIT}"; fi
+        if [ -n "${GITHUB_OUTPUT:-}" ] && { [ -w "${GITHUB_OUTPUT}" ] || [ -w "$(dirname "${GITHUB_OUTPUT}")" ]; }; then
+          printf 'score=%s\ngrade=%s\nfindings=%s\nseal_status=%s\nsarif_file=%s\ncompliance_ready=%s\nadvisories_prod=%s\nadvisories_dev=%s\neol_warnings=%s\npr_risks=%s\nuntested_pr_hops=%s\npr_card_file=%s\nexit_code=%s\n' \
+            "${SCORE}" "${GRADE}" "${FINDINGS}" "${SEAL_STATUS}" "${SARIF_OUT}" "${COMPLIANCE_READY}" "${ADV_PROD}" "${ADV_DEV}" "${EOL_WARN}" "${PR_RISKS}" "${UNTESTED_HOPS}" "${PR_CARD_OUT}" "${FINAL_EXIT}" >> "${GITHUB_OUTPUT}"
+        fi
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && { [ -w "${GITHUB_STEP_SUMMARY}" ] || [ -w "$(dirname "${GITHUB_STEP_SUMMARY}")" ]; }; then
+          {
+            printf '### Matlock Local Pre-CI & Safeguard Summary\n\n'
+            if [ "${FINAL_EXIT}" -eq 0 ]; then printf '[![Matlock](https://matlock.dutchp2p.com/badge/verified.svg)](https://matlock.dutchp2p.com/#wasm-instant-audit)\n\n'; fi
+            printf '| Check | Result |\n| :--- | :--- |\n| Target | `%s` |\n| Mode | `%s` |\n| Resolution Progress | `%s` |\n| Grade | `%s` |\n| Findings | `%s` |\n| Safeguard Seal | `%s` (`%s` qualified files, Core Seal `%s`) |\n| Advisories (Prod/Dev) | `%s` / `%s` (`%s` EOL, `%s` PR risks, `%s` untested hops) |\n| Cloud Upload | `0 bytes uploaded` |\n\n' \
+              "${TARGET_DIR}" "${MODE_VAL}" "${SCORE}" "${GRADE}" "${FINDINGS}" "${SEAL_STATUS}" "${QUAL_FILES}" "${CORE_SEAL}" "${ADV_PROD}" "${ADV_DEV}" "${EOL_WARN}" "${PR_RISKS}" "${UNTESTED_HOPS}"
+            cat "${TMP_DIR}/compliance_summary.md"
+            if [ -n "${PR_CARD_OUT}" ] && [ -s "${PR_CARD_OUT}" ]; then printf '\n'; cat "${PR_CARD_OUT}"; printf '\n'; fi
+            printf 'Verified by Matlock MCP (com.dutchp2p.matlock/matlock-mcp · https://matlock.dutchp2p.com/agents.md)\n'
+            printf 'Docs & Quickstart: https://matlock.dutchp2p.com/en/get-started#cli-quickstart · https://matlock.dutchp2p.com/en/docs\n'
+            if [ "${FINAL_EXIT}" -eq 0 ]; then printf '\nPR Verification Badge:\n```markdown\n[![Matlock](https://matlock.dutchp2p.com/badge/verified.svg)](https://matlock.dutchp2p.com/#wasm-instant-audit)\n```\n'; fi
+          } >> "${GITHUB_STEP_SUMMARY}"
+        fi
+        exit "${FINAL_EXIT}"

@@ -1,0 +1,38 @@
+# Matlock — Drone & Woodpecker CI Starter Template
+# Docs & Quickstart: https://matlock.dutchp2p.com/en/get-started#cli-quickstart · https://matlock.dutchp2p.com/en/docs
+# Zero customer source uploads. Works with self-hosted Woodpecker/Drone on Gitea, Forgejo, GitLab, or GitHub.
+# Copy into `.woodpecker.yml` (or adapt `steps:` -> `steps:` in `.drone.yml`).
+
+when:
+  - event: pull_request
+  - event: push
+    branch: main
+
+steps:
+  - name: matlock-pr-guard
+    image: debian:12.15-slim
+    environment:
+      MATLOCK_ORIGIN: https://matlock.dutchp2p.com
+      MATLOCK_LANG: en
+      MATLOCK_LICENSE_KEY:
+        from_secret: matlock_license_key
+      MATLOCK_GAS_KEY:
+        from_secret: matlock_gas_key
+    commands:
+      - set -eu
+      - apt-get update -qq && apt-get install -y --no-install-recommends ca-certificates curl git >/dev/null
+      - TMP_DIR="$(mktemp -d)"
+      - trap 'rm -rf "$TMP_DIR"' EXIT
+      - curl -sSfL --max-time 60 "${MATLOCK_ORIGIN}/download/matlock-mcp-linux-x64" -o "${TMP_DIR}/matlock-mcp-linux-x64"
+      - curl -sSfL --max-time 30 "${MATLOCK_ORIGIN}/download/SHA256SUMS" -o "${TMP_DIR}/SHA256SUMS"
+      - (cd "${TMP_DIR}" && grep -E "^[0-9a-fA-F]{64} [ *]matlock-mcp-linux-x64$" SHA256SUMS | tr -d '\r' > expected.sha256 && test -s expected.sha256 && sha256sum -c expected.sha256)
+      - chmod 0755 "${TMP_DIR}/matlock-mcp-linux-x64"
+      - BIN="${TMP_DIR}/matlock-mcp-linux-x64"
+      - if [ "${MATLOCK_OFFLINE:-0}" != "1" ]; then "${BIN}" update --intel --json || true; fi
+      - BASE_REF="${CI_COMMIT_TARGET_BRANCH:+origin/${CI_COMMIT_TARGET_BRANCH}}"
+      - BASE_REF="${BASE_REF:-${DRONE_TARGET_BRANCH:+origin/${DRONE_TARGET_BRANCH}}}"
+      - BASE_REF="${BASE_REF:-HEAD~1}"
+      - "${BIN}" diff . --base="${BASE_REF}" --format=pr-card --lang="${MATLOCK_LANG}" --output=matlock-pr-card.md --json || true
+      - "${BIN}" diff . --base="${BASE_REF}" --format=junit --output=matlock-junit.xml --json || true
+      - "${BIN}" scan . --format=sarif --output=matlock.sarif --json
+      - "${BIN}" check . --json

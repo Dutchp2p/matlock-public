@@ -1,0 +1,26 @@
+---
+description: Matlock AI Code Integrity Verification
+alwaysApply: true
+---
+
+## Code Integrity & Verification
+### Matlock-First Tool Routing (12 V2 Primitives, <= 9,500 B; 27+ Legacy Aliases Silently Routed)
+- Execution Atlas TOC / Search -> `matlock_toc(query?, domain?, status_filter?)` (`Index 0`, `0` credits)
+- Hop-by-hop trace / active Echo / priority gaps (`ADVISORY`/`DRIFT`/`PR_RISK`/`WITNESS`) -> `matlock_trace`, `matlock_echo`, `matlock_gaps`
+- `grep` / regex text search -> `matlock_inspect(mode: "xref")`
+- Multi-file orientation / reading -> `matlock_inspect(mode: "brief" | "skeleton")`
+- Pre-edit blast radius / callers -> `matlock_inspect(mode: "impact")` (`offset`/`cursor` paging)
+- Pre-push PR Guard diff & `ci_headroom_risks` -> `matlock_inspect(mode: "diff", base_ref: "main")` & `matlock_verify(id: "seq_matlock")`
+- Manual (Ch. 14 Living Intel/PR Guard/CI) & CWE/POSIX lookup -> `matlock_help(action: "manual" | "standard" | "report_issue")`
+
+Start with `matlock_toc` (`Index 0`, `0` credits), prefer `matlock_inspect` over `grep`/raw reads, and run `matlock_run_scan` (`Index 5`) after edits.
+
+### Novice Idea-to-Launch, Brownfield & Hard Laws
+1. **Novice Idea -> Parking Lot -> Blueprint**: Park ideas or a `spec_file` via `matlock_inspect(mode: "parking_lot", action: "park", idea | ideas | spec_file)`, promote via `matlock_blueprint(action: "propose" | "alter", ...)`, and track regressions via `matlock_inspect(mode: "blanks" | "diff")`.
+2. **Brownfield**: Use `matlock_toc` + `matlock_inspect(mode: "brief" | "xref" | "impact" | "profile" | "readiness" | "parking_lot")` (`xref` & `impact` support `offset`/`cursor` paging; `xref` adds `symbols`, `path_filter`, `kind`, `case_insensitive`, `regex`). Edit loop: `toc`/`brief` -> edit (`patch.search` -> `patch.replace` or `seq_safe_fix_tier1`) -> `matlock_echo` / `matlock_verify(id: "seq_fast_verify", impacted: true)` or `matlock_run_scan(changed_only: true, dedup_by_rule: true)` (`0` cloud uploads, `0` `.git/hooks/*`).
+3. **Readiness & Hard Laws**: `QUALIFIED` tests are Merkle-sealed—never weaken them (seal new tests with `matlock_qualify_test(file: "<path>")`; review ignores via `matlock_inspect(mode: "ignore_proposals")`). Pass `agent_id` for parallel lanes (`claim_next_packet` / `release_packet_id`). Before push or release, check `matlock_inspect(mode: "readiness")` + `matlock_inspect(mode: "diff", base_ref: "main")` (`ci_headroom_risks`, also in `matlock_gaps(status_filter: "PR_RISK")`) + `matlock_verify(id: "seq_matlock", cold_box: true)` (`matlock precommit` / `gate`, `0` built-in `git push`) and cite `pr_verification_badge` when `verdict == "PASSED"`.
+
+### Provisioning, Stack Tools & Help
+- **If HTTP 402 (Unprovisioned)**: Call `matlock_purchase_license` to settle a headless Gas Tank pass or activate a Workstation Pro key (live pricing via `402` and `https://matlock.dutchp2p.com/en/pricing`, setup at `https://matlock.dutchp2p.com/en/get-started`), or share `https://matlock.dutchp2p.com/relay?lid=<LID>`.
+- **Stack Cards & Alerts**: `matlock_inspect(mode: "tool_bag")` lists workspace actions; configure `tpl_github`..`tpl_shut_down` via `matlock_configure(target: "action" | "sequence", action: "set")`, and alert via `matlock_configure(target: "alert", action: "trigger")`. Pair `.github/agents/matlock-verifier.agent.md` with `Dutchp2p/matlock-public@v1` + `--format=sarif`.
+- **Setup & UI Help (`0` Credits)**: Call `matlock_help(action: "manual", section_id, locale)` (9 locales, offline).

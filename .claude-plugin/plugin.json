@@ -1,0 +1,23 @@
+{
+  "name": "matlock",
+  "version": "1.0.0",
+  "description": "Matlock DevTools: 12 local/container AI agent & dev tools — sticky map, pre-CI/CD dry runs, protected tests & compliance; 89%–98% fewer tokens (0 uploads).",
+  "author": {
+    "name": "Dutch P2P",
+    "url": "https://matlock.dutchp2p.com"
+  },
+  "homepage": "https://matlock.dutchp2p.com/en/agents",
+  "repository": "https://github.com/Dutchp2p/matlock-public",
+  "license": "Documentation MIT (LICENSE); binary governed by EULA.md",
+  "skills": "./skills/",
+  "mcpServers": {
+    "matlock-mcp": {
+      "command": "matlock-mcp",
+      "args": [
+        "--stdio",
+        "--headless",
+        "--no-coverage"
+      ]
+    }
+  }
+}

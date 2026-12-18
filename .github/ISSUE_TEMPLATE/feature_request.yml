@@ -1,0 +1,38 @@
+name: Feature or Rule Request
+description: Propose a new code verification check, Action template, or workflow improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a new built-in verification check, runner capability, or UI improvement. Bug reports, questions, and pull requests are welcome in any of our 9 supported languages (English, Español, Português, Français, Deutsch, 简体中文, العربية, 日本語, 한국어).
+        **Redaction Guardrail:** NEVER include `MATLOCK-V2.*` keys, 24-character Order Tokens, `MLK-*` Gas-Tank LIDs, `MLK-AUTH-*` relay codes, or proprietary source code. AI coding agents can also submit Zero-Source-Code rule ideas directly via `matlock_help(action: "report_issue", category: "rule_recommendation" | "feature_request")` at `0` credits.
+        *Links:* [Docs](https://matlock.dutchp2p.com/en/docs) · [Get Started](https://matlock.dutchp2p.com/en/get-started) · [Private Support](https://matlock.dutchp2p.com/en/contact/)
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component Area
+      options:
+        - Built-In Standards Engine (Multi-Language + Cross-OS Pre-CI)
+        - Walk-Away Sequences, Cold Box & Action Cards
+        - Envelope Message Inbox & Local Alert Card
+        - MCP stdio Server, Headless matlock-mcp & Safeguard
+        - Browser WASM Instant Audit (matlock.dutchp2p.com)
+        - Accessibility / Localization (9 Languages)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or AI Slop Pattern
+      description: What defect, regression, or workflow friction does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: How should Matlock detect or handle this deterministically without network access or git hook injection?
+    validations:
+      required: true

@@ -1,0 +1,45 @@
+# Matlock — Gitee Go Starter Template (Simplified Chinese `--lang=zh`)
+# Docs & Quickstart: https://matlock.dutchp2p.com/en/get-started#cli-quickstart · https://matlock.dutchp2p.com/en/docs
+# Zero customer source uploads. Supports self-hosted Gitee Enterprise via `GITEE_API_URL`.
+# Copy into `.gitee/workflows/matlock.yml`.
+
+version: '1.0'
+name: matlock-pr-guard
+displayName: Matlock Local PR Guard
+triggers:
+  trigger: auto
+  pr:
+    branches:
+      prefix:
+        - main
+        - master
+stages:
+  - name: verify
+    displayName: Verify Code & Dependencies Locally
+    strategy: naturally
+    trigger: auto
+    steps:
+      - step: execute@shell
+        name: matlock_verify
+        displayName: Matlock PR Guard & Safeguard Verify
+        environment:
+          MATLOCK_ORIGIN: https://matlock.dutchp2p.com
+          MATLOCK_LANG: zh
+        script:
+          - set -euo pipefail
+          - TMP_DIR="$(mktemp -d)"
+          - trap 'rm -rf "$TMP_DIR"' EXIT
+          - curl -sSfL --max-time 60 "${MATLOCK_ORIGIN}/download/matlock-mcp-linux-x64" -o "${TMP_DIR}/matlock-mcp-linux-x64"
+          - curl -sSfL --max-time 30 "${MATLOCK_ORIGIN}/download/SHA256SUMS" -o "${TMP_DIR}/SHA256SUMS"
+          - (cd "${TMP_DIR}" && grep -E "^[0-9a-fA-F]{64} [ *]matlock-mcp-linux-x64$" SHA256SUMS | tr -d '\r' | sha256sum -c -)
+          - chmod 0755 "${TMP_DIR}/matlock-mcp-linux-x64"
+          - BIN="${TMP_DIR}/matlock-mcp-linux-x64"
+          - if [ "${MATLOCK_OFFLINE:-0}" != "1" ]; then "${BIN}" update --intel --json || true; fi
+          - BASE_REF="${GITEE_TARGET_BRANCH:+origin/${GITEE_TARGET_BRANCH}}"
+          - BASE_REF="${BASE_REF:-HEAD~1}"
+          - COMMENT_ARGS=()
+          - if [ -n "${GITEE_TOKEN:-}" ] && [ -n "${GITEE_PULL_REQUEST:-}" ] && [ "${MATLOCK_OFFLINE:-0}" != "1" ]; then COMMENT_ARGS=(--post-pr-comment); fi
+          - "${BIN}" diff . --base="${BASE_REF}" --format=pr-card --lang="${MATLOCK_LANG}" --output=matlock-pr-card.md "${COMMENT_ARGS[@]}" --json || true
+          - "${BIN}" diff . --base="${BASE_REF}" --format=junit --output=matlock-junit.xml --json || true
+          - "${BIN}" scan . --format=sarif --output=matlock.sarif --json
+          - "${BIN}" check . --json

@@ -1,0 +1,199 @@
+name: Neutral-Hardware Open-Source Benchmarks
+
+on:
+  workflow_dispatch:
+    inputs:
+      iterations:
+        description: Median timing sample iterations (3-5)
+        required: true
+        default: '3'
+        type: choice
+        options:
+          - '3'
+          - '4'
+          - '5'
+      compare_codegraph:
+        description: Optional MIT head-to-head comparison when codegraph CLI is available
+        required: false
+        default: false
+        type: boolean
+      release_base_url:
+        description: Optional HTTPS release download base URL (defaults to Dutchp2p/matlock-public latest)
+        required: false
+        default: https://github.com/Dutchp2p/matlock-public/releases/latest/download
+        type: string
+  schedule:
+    - cron: '0 6 * * 0'
+
+concurrency:
+  group: oss-benchmark-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
+permissions:
+  contents: read
+
+jobs:
+  oss-benchmark:
+    name: OSS Benchmark (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      MATLOCK_MCP_BIN: ''
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Check Published Release Binary Availability
+        id: release
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PRESET_BIN: ${{ env.MATLOCK_MCP_BIN }}
+          RELEASE_BASE: ${{ inputs.release_base_url }}
+        run: |
+          set -euo pipefail
+          SKIP_BENCHMARK="false"
+          NEED_DOWNLOAD="true"
+          if [ -n "$PRESET_BIN" ]; then
+            NEED_DOWNLOAD="false"
+          else
+            BASE_URL="${RELEASE_BASE:-https://github.com/Dutchp2p/matlock-public/releases/latest/download}"
+            BASE_URL="${BASE_URL%/}"
+            if [[ ! "$BASE_URL" =~ ^https://[^[:space:]]+$ ]]; then
+              echo "ERROR: release_base_url must be a valid https:// URL." >&2
+              exit 1
+            fi
+            if [ "$EVENT_NAME" = "schedule" ] || [ "$BASE_URL" = "https://github.com/Dutchp2p/matlock-public/releases/latest/download" ]; then
+              HTTP_CODE="$(curl --proto '=https' --tlsv1.2 -sSL --max-time 15 -o /dev/null -w '%{http_code}' "${BASE_URL}/SHA256SUMS" || echo '000')"
+              if [ "$HTTP_CODE" = "404" ]; then
+                SKIP_BENCHMARK="true"
+                NEED_DOWNLOAD="false"
+                echo "OSS benchmark skipped (Beta): no published release SHA256SUMS at ${BASE_URL} yet (HTTP 404)."
+                {
+                  echo "## Matlock Neutral-Hardware OSS Benchmark Summary"
+                  echo ""
+                  echo "- Skipped run (Beta testing in progress): no published release \`SHA256SUMS\` available yet at \`${BASE_URL}\` (HTTP 404)."
+                  echo "- Live Interactive Benchmarks & Free Local Scan: [matlock.dutchp2p.com/en/docs#benchmarks](https://matlock.dutchp2p.com/en/docs#benchmarks) · [Free Browser WASM Scan](https://matlock.dutchp2p.com/en/#wasm-instant-audit) · [Get Started](https://matlock.dutchp2p.com/en/get-started)"
+                } >> "$GITHUB_STEP_SUMMARY"
+              fi
+            fi
+          fi
+          echo "need_download=$NEED_DOWNLOAD" >> "$GITHUB_OUTPUT"
+          echo "skip_benchmark=$SKIP_BENCHMARK" >> "$GITHUB_OUTPUT"
+
+      - name: Download & Verify Release Binary via SHA256SUMS
+        if: steps.release.outputs.skip_benchmark != 'true' && steps.release.outputs.need_download == 'true'
+        shell: bash
+        env:
+          RUNNER_OS_NAME: ${{ runner.os }}
+          RELEASE_BASE: ${{ inputs.release_base_url }}
+        run: |
+          set -euo pipefail
+          BASE_URL="${RELEASE_BASE:-https://github.com/Dutchp2p/matlock-public/releases/latest/download}"
+          BASE_URL="${BASE_URL%/}"
+          if [[ ! "$BASE_URL" =~ ^https://[^[:space:]]+$ ]]; then
+            echo "ERROR: release_base_url must be a valid https:// URL." >&2
+            exit 1
+          fi
+          if [ "$RUNNER_OS_NAME" = "Windows" ]; then
+            ASSET="matlock-mcp-windows-x64.exe"
+          else
+            ASSET="matlock-mcp-linux-x64"
+          fi
+          DL_DIR="$RUNNER_TEMP/matlock-release"
+          mkdir -p "$DL_DIR"
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 30 -o "$DL_DIR/SHA256SUMS" "${BASE_URL}/SHA256SUMS"
+          curl --proto '=https' --tlsv1.2 -fsSL --max-time 60 -o "$DL_DIR/$ASSET" "${BASE_URL}/${ASSET}"
+          node -e '
+            const fs = require("node:fs");
+            const crypto = require("node:crypto");
+            const path = require("node:path");
+            const dir = process.argv[1];
+            const asset = process.argv[2];
+            const sums = fs.readFileSync(path.join(dir, "SHA256SUMS"), "utf8").split(/\r?\n/);
+            const line = sums.find((l) => l.trim().endsWith(" " + asset) || l.trim().endsWith("*" + asset));
+            if (!line) { console.error("Missing SHA256SUMS entry for " + asset); process.exit(1); }
+            const expected = line.trim().split(/\s+/)[0].toLowerCase();
+            const actual = crypto.createHash("sha256").update(fs.readFileSync(path.join(dir, asset))).digest("hex").toLowerCase();
+            if (expected !== actual) { console.error("SHA-256 mismatch: expected=" + expected + " actual=" + actual); process.exit(1); }
+            console.log("Verified SHA-256 for " + asset + ": " + actual);
+          ' "$DL_DIR" "$ASSET"
+          if [ "$RUNNER_OS_NAME" != "Windows" ]; then
+            chmod +x "$DL_DIR/$ASSET"
+          fi
+          echo "MATLOCK_MCP_BIN=$DL_DIR/$ASSET" >> "$GITHUB_ENV"
+
+      - name: Validate Harness Dry-Run & Execute 6-Repo OSS Benchmarks
+        if: steps.release.outputs.skip_benchmark != 'true'
+        shell: bash
+        env:
+          BENCH_ITERS: ${{ inputs.iterations }}
+          BENCH_COMPARE_CG: ${{ inputs.compare_codegraph }}
+        run: |
+          set -euo pipefail
+          ITERS="${BENCH_ITERS:-3}"
+          node benchmarks/run_oss_benchmarks.mjs --dry-run --bin="$MATLOCK_MCP_BIN"
+          EXTRA_ARGS=()
+          if [ "$BENCH_COMPARE_CG" = "true" ]; then
+            EXTRA_ARGS+=(--compare-codegraph)
+          fi
+          node benchmarks/run_oss_benchmarks.mjs \
+            --bin="$MATLOCK_MCP_BIN" \
+            --iterations="$ITERS" \
+            --out-json=benchmarks/results.json \
+            --out-csv=benchmarks/summary.csv \
+            --out-md=benchmarks/METHOD.md \
+            "${EXTRA_ARGS[@]}"
+
+      - name: Publish Benchmark Summary Table
+        if: steps.release.outputs.skip_benchmark != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const data = JSON.parse(fs.readFileSync("benchmarks/results.json", "utf8"));
+            const oss = data.ossRepos || {};
+            const hs = oss.handshake || {};
+            const lines = [
+              "## Matlock Neutral-Hardware OSS Benchmark Summary",
+              "",
+              "Live Interactive Benchmarks & Free Local Scan: [matlock.dutchp2p.com/en/docs#benchmarks](https://matlock.dutchp2p.com/en/docs#benchmarks) · [Free Browser WASM Scan](https://matlock.dutchp2p.com/en/#wasm-instant-audit) · [Get Started](https://matlock.dutchp2p.com/en/get-started)",
+              "",
+              `- Runner: \`${(oss.runMeta && oss.runMeta.platform) || "unknown"}\` · Node \`${(oss.runMeta && oss.runMeta.nodeVersion) || ""}\` · Iterations: \`${(oss.runMeta && oss.runMeta.iterations) || 3}\``,
+              `- V2 MCP Handshake: \`${hs.handshakeBytes || 0} B\` (\`${hs.tokensBpe46 || 0}\` BPE / \`${hs.tokensDiv4 || 0}\` coarse; \`${hs.toolCount || 0}\` tools, index 0 \`${hs.index0Tool || ""}\`)`,
+              "",
+              "| Repo | Stack | Files | Raw Read Bytes | Matlock Measured / Unmasked Cap | Worst-Case Cut | toc Cold / Warm | Masked |",
+              "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :---: |",
+            ];
+            for (const r of oss.repos || []) {
+              const raw = r.rawBaseline || {};
+              const m = r.matlock || {};
+              const lat = m.latencyMs || {};
+              lines.push(`| \`${r.id}\` | ${r.stack} | ${m.filesScanned || 0} | ${raw.rawTotalBytes || 0} B | ${m.structuredBytesTotal || 0} B / 5350 B | ${m.worstCaseUnmaskedReductionPct || 0}% | ${lat.tocCold || 0} ms / ${lat.tocWarm || 0} ms | ${m.coordinatesMasked ? "yes" : "no"} |`);
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
+
+      - name: Upload Benchmark Artifacts
+        if: steps.release.outputs.skip_benchmark != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: matlock-oss-benchmark-${{ matrix.os }}
+          path: |
+            benchmarks/results.json
+            benchmarks/summary.csv
+            benchmarks/METHOD.md
