@@ -1,0 +1,22 @@
+repo,stack,sha,files_scanned,total_flows,raw_files_read,raw_total_bytes,raw_tokens_bpe46,raw_tokens_div4,matlock_structured_bytes,matlock_text_bytes,matlock_tokens_bpe46,unmasked_cap_bytes,worst_case_reduction_pct,measured_reduction_pct,toc_cold_ms,toc_warm_ms,brief_cold_ms,brief_warm_ms,impact_cold_ms,impact_warm_ms,xref_cold_ms,xref_warm_ms,coordinates_masked,stderr_bytes,status,suite
+hono,TypeScript / JavaScript,717dc17cb80bff270ddc557614fe3c3e1b916a1f,502,210,10,374929,81507,93733,4091,2145,890,5350,98.6,98.9,1186.92,53.45,143.13,48.46,179.02,167.19,197.59,180.89,true,0,measured,core_9
+fastapi,Python,05e6df7e906c3decba377c37548019973f40bf15,1270,953,5,392509,85329,98128,4131,2153,899,5350,98.6,98.9,3138.88,86.09,154.48,164.55,459.32,454.33,158.26,160.85,true,0,measured,core_9
+gin,Go,eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8,104,58,13,321555,69904,80389,4082,2120,888,5350,98.3,98.7,911.64,40.48,44.05,42.74,79.26,68.92,136.88,129.49,true,0,measured,core_9
+ripgrep,Rust,3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f,126,78,8,358444,77923,89611,4052,2106,881,5350,98.5,98.9,2660.9,41.91,41.12,37.95,135.04,135.98,148.97,143.18,true,0,measured,core_9
+flutter-samples,Dart / Flutter,a5bccd247163b1017d2eb9320cf3b94a95ccfb5e,961,179,15,48579,10561,12145,4057,2145,882,5350,89,91.6,1522.12,98.22,101.9,95.33,341.14,336.52,106.33,113.66,true,0,measured,core_9
+opentelemetry-demo,"Polyglot Monorepo (Go, C#, TS, Python, Java, Rust)",10b10b78725e2a7634b425573b1ffc06ae0d3bd2,382,236,17,79654,17317,19914,3977,2092,865,5350,93.3,95,981.76,48.94,120.82,42.64,201.09,157.39,235.96,190.2,true,0,measured,core_9
+lobsters,Ruby / Rails,4a13ad12c4519ef361e2871fd79a837f5b6e64d6,708,293,31,277949,60424,69488,3848,2038,837,5350,98.1,98.6,652.92,50.5,103.04,42.04,132.98,70.7,223.51,166.54,true,0,measured,core_9
+koel,PHP / Laravel,daaaeb3ae088d6ef664e6a2b3578f6126983e8da,2858,363,20,94738,20596,23685,3860,2064,840,5350,94.4,95.9,2609.48,111.01,82.49,102.74,258.83,253.68,95.61,98.71,true,0,measured,core_9
+icecubes,Swift / SwiftUI,98098b9c4b5928f89f338203193c2bf40ab7f38c,437,193,44,189108,41111,47277,4095,2167,891,5350,97.2,97.8,1823.97,74.24,272.96,284.06,499.36,480.17,135.16,137.45,true,0,measured,core_9
+gitleaks,Go,5f6ec56c,214,178,15,185537,40335,46385,4034,2122,877,5350,97.1,97.8,473.91,42.52,,40.18,,65.68,,41.93,true,0,measured,extended_12
+bruno,Electron / TypeScript / JavaScript,7ebed64e,3470,1346,33,325234,70704,81309,4060,2140,883,5350,98.4,98.8,6946.22,179.08,,226.73,,286.72,,287.62,true,0,measured,extended_12
+excalidraw,TypeScript / React,a0d99e71,917,476,7,630674,137104,157669,4082,2152,888,5350,99.2,99.4,2085.78,68.39,,99.35,,121.35,,66.18,true,0,measured,extended_12
+scrcpy,C / Java / Shell,c939183a,324,112,4,106749,23207,26688,4044,2101,880,5350,95,96.2,1175,45.53,,39.88,,67.57,,50.99,true,0,measured,extended_12
+manim,Python / GLSL,8c258a00,462,172,357,4444366,966167,1111092,4148,2187,902,5350,99.9,99.9,1651.88,50.35,,70.74,,690.18,,529.79,true,0,measured,extended_12
+guitariz,TypeScript / React + Python FastAPI / ONNX,9fef4256,215,155,12,281918,61287,70480,4003,2107,871,5350,98.1,98.6,837.2,40.09,,31.48,,55.41,,91.43,true,0,measured,extended_12
+infinipaint,C++20 / Vulkan / Skia + Android Java,1b1f5ac3,422,93,75,1045302,227240,261326,4056,2095,882,5350,99.5,99.6,1267.73,48.19,,61.55,,160,,407.51,true,0,measured,extended_12
+draw-app,Vanilla TypeScript / HTML5 Canvas,b06e7836,39,32,5,25901,5631,6476,4058,2086,883,5350,79.3,84.3,272.81,31.05,,35.23,,57.55,,33.28,true,0,measured,extended_12
+claude-mem,TypeScript / Bun / SQLite / Python Monorepo,ad682a38,3478,1586,600,22119958,4808687,5529990,4168,2188,907,5350,100,100,8936.23,117.26,,168.07,,244.57,,2107.02,true,0,measured,extended_12
+spring-petclinic,Java / Spring Boot / JPA / SQL,6b2ad3e4,85,41,10,67656,14708,16914,4007,2079,872,5350,92.1,94.1,564.96,37.44,,43.6,,69.04,,55.73,true,0,measured,extended_12
+clean-architecture,C# / .NET / ASP.NET Core / EF Core / SQL,7aa766ab,410,265,4,22767,4950,5692,4054,2110,882,5350,76.5,82.2,532.37,55.51,,53.02,,85.83,,29.93,true,0,measured,extended_12
+tone-js,TypeScript / WebAudio DSP,b48d2990,469,215,93,456266,99189,114067,4065,2117,884,5350,98.8,99.1,861.22,50.97,,54.76,,78.43,,181.68,true,0,measured,extended_12

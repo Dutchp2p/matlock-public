@@ -1,0 +1,22 @@
+# Changelog
+
+All notable public releases of **Matlock DevTools** (`Matlock by Dutch P2P`) are documented in this file.
+
+This repository is the public documentation, discovery, and release mirror for Matlock DevTools. Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`, e.g., `v1.0.0`). Get started at https://matlock.dutchp2p.com/en/get-started · Docs & benchmarks: https://matlock.dutchp2p.com/en/docs · Licensing & plans: https://matlock.dutchp2p.com/en/pricing.
+
+## [v1.0.0] - 2026-12-14
+
+### Added
+- **Local Code & Application Development Tools Across 15+ Languages**: Zero-upload, 100% offline verification spanning the native Desktop App (**Windows**, **Linux**, and **GoogleBook OS**), opt-in **Local Browser UI (`matlock ui`)** bound strictly to `127.0.0.1` loopback with one-time bootstrap nonce, same-origin checks, and **Stop Localhost** / `Ctrl+C` exit across **Windows**, **Linux**, **GoogleBook OS**, **macOS**, **WSL**, and **SSH**, headless **CLI & `stdio` MCP** (**Windows x64**, **Linux x64/arm64**, and **macOS arm64**), containers/VMs, and **Free Local Browser Scans** running in local browser memory.
+- **Sticky Codebase Map & Active Flow Verification**: Auto-updating local codebase topology map (`matlock_toc`, `matlock_trace`, `matlock_echo`, `matlock_gaps`), LSP-assisted definition resolution across polyglot stacks, sticky workspace snapshot, and multi-agent lane coordination cutting up to 96% (89%–98.6% verified across 9 core CI / 21 total pinned open-source repos, 50.5 ms median warm map) of review tokens.
+- **Safeguard File/Test Locks & Isolated Pre-Push Verification**: Cryptographic test sealing and Gate-1.5 anti-hollow qualification (`matlock_qualify_test`), non-blocking local workflow (zero customer `.git/hooks/*`), batched human review (`matlock review`), and isolated pre-push dry runs (`matlock precommit`).
+- **Post-Quantum Cryptography (PQC) Readiness & CycloneDX 1.6 CBOM**: Non-scoring local inventory of classical (`RSA`, `ECDSA`, `Ed25519`, `ECDH`/`X25519`, `DH`) vs. NIST post-quantum (NIST FIPS 203, FIPS 204, and FIPS 205) cryptography with optional CycloneDX 1.6 CBOM export (`matlock scan . --format=cbom`; zero score penalty, non-blocking).
+- **Local Compliance, Store Pre-Checks & Signed Advisories**: Technical pre-certification checks aligned with MITRE CWE, MITRE ATT&CK, IEEE Std 1003.1 POSIX, CISA SSDF, AICPA SOC 2 Trust Services Criteria, NIST SP 800-171/800-53, ISO/IEC 27001 Annex A, Google Play, Apple App Store, Microsoft Store, EU CRA, Privacy/Accessibility, **Google Ads**, and **Apple Age Assurance** pre-checks, optional one-way Ed25519-signed public CVE/EOL packs (zero uploads, air-gap import supported), PR Guard diff checks, and 16 starter CI/CD template files covering 22 global CI/CD providers (`pr-card`, `sarif`, `gitlab`, `bitbucket`, `azure`, `junit`, `json`).
+- **9-Locale `/<lang>/search` Hub, Owner's Manual Search & Ask Matlock Secret Shield**: Client-side local documentation and Owner's Manual search across all 9 locales (English, Arabic RTL with Eastern digits, German, Spanish, French, Japanese, Korean, Portuguese, and Simplified Chinese) with URL-bar secret scrubbing and zero uploads, paired with **Ask Matlock** Wave 0 Zero-Retention Secret Shield (in-browser and edge RAM secret scrubbing, automatic cache skip on scrubbed turns, zero logpush/tail consumers, and counts-only miss tallies).
+
+### Changed
+- **Precision Refinements**: Scoped edge-worker console output strictly to logging hygiene (`CWE-532`) rather than secret exposure, refined static string-literal DOM assignments (`CWE-79`) to keep dynamic injection findings high-signal, and cleared server-to-server OAuth token endpoints (`CWE-352`) while preserving interactive authorization checks.
+
+---
+
+> **Scope & Legal Notice**: Matlock DevTools evaluates technical codebase and pipeline controls against MITRE CWE, IEEE Std 1003.1 POSIX, CISA SSDF, automated Pre-CI integrity gates, AICPA SOC 2 Trust Services Criteria, NIST SP 800-171/800-53, ISO/IEC 27001 Annex A, non-scoring Post-Quantum Cryptography (NIST FIPS 203, FIPS 204, and FIPS 205) readiness, and store/regulatory technical pre-checks. Matlock does not guarantee defect-free software, issue formal third-party attestation reports, or provide certifications from an independent licensed CPA firm, C3PAO, FedRAMP 3PAO, or accredited ISO certification body. See https://matlock.dutchp2p.com/en/security and https://matlock.dutchp2p.com/en/eula.

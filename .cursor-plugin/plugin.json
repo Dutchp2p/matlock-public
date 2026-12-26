@@ -1,0 +1,25 @@
+{
+  "name": "matlock",
+  "displayName": "Matlock DevTools",
+  "version": "1.0.0",
+  "description": "Matlock DevTools: local code & app dev tools — verify AI truth, lock files/tests, catch secrets, PQC & compliance, and save up to 96% review tokens (0 uploads).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Dutch P2P",
+    "url": "https://matlock.dutchp2p.com"
+  },
+  "homepage": "https://matlock.dutchp2p.com/en/agents",
+  "repository": "https://github.com/Dutchp2p/matlock-public",
+  "license": "Proprietary (see LICENSE and EULA.md)",
+  "skills": "./skills/",
+  "mcpServers": {
+    "matlock-mcp": {
+      "command": "matlock-mcp",
+      "args": [
+        "--stdio",
+        "--headless",
+        "--no-coverage"
+      ]
+    }
+  }
+}

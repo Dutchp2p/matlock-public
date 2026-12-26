@@ -1,0 +1,16 @@
+{
+  "name": "matlock",
+  "version": "1.0.0",
+  "description": "Matlock DevTools: local code & app dev tools — verify AI truth, lock files/tests, catch secrets, PQC & compliance, and save up to 96% review tokens (0 uploads).",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "matlock-mcp": {
+      "command": "matlock-mcp",
+      "args": [
+        "--stdio",
+        "--headless",
+        "--no-coverage"
+      ]
+    }
+  }
+}
